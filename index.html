@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngKitob — Dual-Track IELTS Preparation Platform | KITOB Education Center</title>
+  <meta name="description" content="EngKitob by KITOB Education Center — separate IELTS Academic and General Training practice with full Reading, Listening, Writing, and Speaking exercises." />
+  <meta name="theme-color" content="#1B234A" />
+  <meta property="og:title" content="EngKitob — Dual-Track IELTS Preparation Platform" />
+  <meta property="og:description" content="Practice IELTS Academic and General Training with 40-question Reading papers, four-section Listening, Writing and Speaking rubric estimates, and Locked Exam Mode." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 46 Q20 38 32 45 Q44 38 56 46 L52 52 Q42 45 32 51 Q22 45 12 52 Z' fill='%231B234A'/%3E%3Cpath d='M32 42 Q26 26 27 8 Q35 20 32 40 Z' fill='%23C92A2A'/%3E%3Cpath d='M32 43 Q46 31 51 16 Q49 32 32 41 Z' fill='%231B234A'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #1B234A;
+      --crimson: #C92A2A;
+      --track-primary: #1D4ED8;
+      --track-primary-dark: #1E3A8A;
+      --track-primary-soft: #EFF6FF;
+      --track-border: #BFDBFE;
+      --bg: #F4F6FB;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --muted: #4B5563;
+      --line: #E5E7EB;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --shadow: 0 10px 30px rgba(27, 35, 74, 0.08);
+      --radius: 16px;
+    }
+
+    body[data-track="general"] {
+      --track-primary: #059669;
+      --track-primary-dark: #065F46;
+      --track-primary-soft: #ECFDF5;
+      --track-border: #A7F3D0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--track-primary);
+      outline-offset: 2px;
+    }
+
+    /* Top Navigation & Track Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(27, 35, 74, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); text-transform: uppercase; }
+
+    .track-switcher {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      gap: 4px;
+    }
+    .track-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .track-btn.active[data-track-choice="academic"] {
+      background: #1D4ED8;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+    .track-btn.active[data-track-choice="general"] {
+      background: #059669;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { background: var(--track-primary-soft); color: var(--track-primary-dark); }
+    .preferences-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preferences-bar label { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.72rem; font-weight: 700; }
+    .preferences-bar .select-input { padding: 5px 7px; font-size: 0.76rem; }
+
+    .track-banner {
+      background: var(--track-primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 16px;
+      transition: background 0.25s ease;
+    }
+
+    /* Container & Hero */
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); color: var(--navy); line-height: 1.2; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+    .stat-card {
+      background: var(--track-primary-soft);
+      border: 1px solid var(--track-border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--track-primary-dark); }
+    .stat-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Hero Right: Cleanly Nested 2x2 Quick-Launcher + Profile */
+    .hero-right { display: flex; flex-direction: column; gap: 12px; }
+    .quick-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quick-card {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .quick-card:hover { transform: translateY(-2px); border-color: var(--track-primary); }
+    .quick-card strong { display: block; color: var(--navy); font-size: 0.94rem; }
+    .quick-card span { font-size: 0.78rem; color: var(--muted); }
+    .center-emblem {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+    }
+    .profile-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+    .profile-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .analytics-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.7fr); gap: 18px; margin-bottom: 24px; }
+    .analytics-panel { margin: 0; min-width: 0; }
+    .trend-chart { display: block; width: 100%; min-height: 160px; overflow: visible; }
+    .trend-gridline { stroke: var(--line); stroke-width: 1; }
+    .trend-axis-label { fill: var(--muted); font-size: 11px; }
+    .trend-line { fill: none; stroke: var(--track-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .trend-point { fill: var(--track-primary); stroke: var(--surface); stroke-width: 2; }
+    .trend-point-label { fill: var(--text); font-size: 10px; font-weight: 700; }
+    .writing-chart-wrap { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .writing-chart { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; }
+    .writing-chart text { fill: var(--text); font-family: inherit; }
+    .writing-chart .gridline { stroke: var(--line); stroke-width: 1; }
+    .writing-chart .bar { fill: var(--track-primary); }
+    .writing-chart .bar-value { font-weight: 800; }
+    .writing-guide { padding: 12px 14px; margin: 10px 0 14px; border-left: 4px solid var(--track-primary); border-radius: 8px; background: var(--track-primary-soft); color: var(--text); font-size: 0.88rem; }
+    .muted-copy { color: var(--muted); font-size: 0.84rem; }
+    .goal-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+    .goal-ring { width: 140px; height: 140px; transform: rotate(-90deg); }
+    .goal-ring circle { fill: none; stroke-width: 12; }
+    .goal-ring-track { stroke: var(--line); }
+    .goal-ring-value { stroke: var(--track-primary); stroke-linecap: round; stroke-dasharray: 364.425; stroke-dashoffset: 364.425; transition: stroke-dashoffset 0.35s ease; }
+    .goal-ring text { transform: rotate(90deg); transform-origin: 70px 70px; fill: var(--track-primary-dark); font-size: 27px; font-weight: 800; }
+
+    /* Section Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { color: var(--navy); font-size: 1.3rem; }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .controls-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .select-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--track-primary); color: var(--track-primary-dark); }
+    .btn-primary { background: var(--track-primary); border-color: var(--track-primary); color: #fff; }
+    .btn-primary:hover { background: var(--track-primary-dark); color: #fff; }
+    .btn-danger { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .btn-danger:hover { background: #A61E1E; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .timer-pill.danger, .anxiety-pulse {
+      background: var(--red) !important;
+      animation: pulseRed 0.9s infinite;
+    }
+    .warning-banner {
+      display: none;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      animation: pulseRed 1s infinite;
+    }
+    .warning-banner.visible { display: block; }
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--track-primary); border-color: var(--track-primary); color: #fff; }
+
+    /* Split Workspace */
+    .split-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) 8px minmax(0, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .split-divider { align-self: stretch; min-height: 260px; cursor: col-resize; border-radius: 999px; background: var(--track-border); touch-action: none; }
+    .split-divider:hover, .split-divider:focus-visible { background: var(--track-primary); }
+    .passage-box {
+      background: #FCFDFE;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      max-height: 62vh;
+      overflow-y: auto;
+      user-select: text;
+    }
+    .passage-box h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 4px; }
+    .passage-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .para-row { display: flex; gap: 10px; margin-bottom: 12px; font-size: 0.93rem; color: #1F2937; }
+    .para-label {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--track-primary-soft);
+      color: var(--track-primary-dark);
+      border: 1px solid var(--track-border);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    mark.user-hl { background: #FEF08A; color: #111827; padding: 0 2px; border-radius: 3px; cursor: pointer; }
+    mark.user-hl:hover { background: #FDE047; text-decoration: line-through; }
+
+    .questions-box { max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+    .q-group-header {
+      background: var(--track-primary-soft);
+      border-left: 4px solid var(--track-primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 12px 0 8px;
+      font-size: 0.84rem;
+      color: var(--navy);
+    }
+    .q-group-header:first-child { margin-top: 0; }
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .q-card.flagged { border-color: var(--amber); background: var(--amber-soft); }
+    .q-card.review-correct { border-color: var(--green); background: var(--green-soft); }
+    .q-card.review-wrong { border-color: var(--red); background: var(--red-soft); }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .q-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 6px; border-radius: 6px;
+      background: var(--navy); color: #fff; font-size: 0.76rem; font-weight: 800; margin-right: 6px;
+    }
+    .q-type-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #F1F5F9; color: var(--muted); }
+    .q-text { font-size: 0.89rem; font-weight: 600; margin-bottom: 8px; }
+    .flag-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .flag-btn.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .options-list { display: flex; flex-direction: column; gap: 5px; }
+    .opt-label {
+      display: flex; align-items: center; gap: 8px; font-size: 0.86rem;
+      padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: #fff;
+    }
+    .text-answer { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+    .q-feedback { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,0.12); font-size: 0.81rem; }
+    .reading-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 12px; }
+    .note-card { padding: 10px; border: 1px solid #FDE68A; border-radius: 10px; background: #FFFBEB; }
+    .note-card textarea { width: 100%; min-height: 76px; border: 0; background: transparent; resize: vertical; font: inherit; color: var(--text); }
+
+    /* Palette */
+    .palette-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .palette-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.83rem; font-weight: 700; }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.77rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; }
+    .conversion-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.8rem; }
+    .conversion-table th, .conversion-table td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+    .conversion-table th { background: var(--track-primary-soft); color: var(--track-primary-dark); }
+    .app-notice { display: none; padding: 9px 12px; margin: 0 0 14px; border-radius: 9px; background: var(--amber-soft); color: #78350F; font-size: 0.84rem; font-weight: 700; }
+    .app-notice.visible { display: block; }
+    .speaking-part { margin: 8px 0; }
+    .pal-btn {
+      height: 32px; border-radius: 7px; border: 1px solid #FECACA; background: #FEF2F2; color: #991B1B;
+      font-weight: 800; font-size: 0.78rem; cursor: pointer;
+    }
+    .pal-btn.answered { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .pal-btn.flagged { background: #FFFBEB; border-color: #FCD34D; color: #92400E; box-shadow: 0 0 0 2px #F59E0B inset; }
+    .pal-btn.correct { background: #059669; border-color: #059669; color: #fff; }
+    .pal-btn.wrong { background: #DC2626; border-color: #DC2626; color: #fff; }
+    .pal-btn.skipped { background: #E5E7EB; border-color: #9CA3AF; color: #374151; }
+
+    /* Report & DNA */
+    .report-box { display: none; margin-top: 16px; padding: 16px; background: #F8FAFC; border: 1px solid var(--line); border-radius: 14px; }
+    .report-box.visible { display: block; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .dna-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .dna-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 0.84rem; }
+    .bar-bg { height: 7px; background: #E5E7EB; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--crimson); }
+
+    /* Writing & Speaking Textareas */
+    textarea.exam-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
+    }
+    .model-answer {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      font-size: 0.89rem;
+    }
+    .model-answer.visible { display: block; }
+
+    /* Transcript box */
+    .transcript-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.87rem;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .transcript-box.visible { display: block; }
+    .file-loader { position: relative; overflow: hidden; }
+    .file-loader input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .local-audio-player { width: 100%; margin-top: 10px; }
+    .print-certificate { display: none; }
+
+    /* Locked Exam Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .modal-overlay.visible { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal-card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .modal-timer { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 14px 0; color: #38BDF8; }
+    .modal-timer.danger { color: #F87171; animation: pulseRed 0.8s infinite; }
+
+    table.history-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .history-table th, .history-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    .history-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+
+    footer { background: var(--navy); color: #E2E8F0; padding: 26px 20px; text-align: center; font-size: 0.84rem; margin-top: 32px; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .split-workspace { grid-template-columns: 1fr; }
+      .split-divider { display: none; }
+      .passage-box, .questions-box { max-height: none; }
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-stats { grid-template-columns: 1fr; }
+      .topbar-inner { justify-content: center; }
+      .preferences-bar { justify-content: center; width: 100%; }
+      .profile-box { align-items: flex-start; flex-direction: column; }
+      .profile-actions { justify-content: flex-start; }
+    }
+    html[data-font-size="sm"] { font-size: 14px; }
+    html[data-font-size="md"] { font-size: 16px; }
+    html[data-font-size="lg"] { font-size: 18px; }
+    html[data-font-size="xl"] { font-size: 20px; }
+    body[data-theme="dark"] { --bg: #0F172A; --surface: #172033; --text: #F8FAFC; --muted: #CBD5E1; --line: #334155; --shadow: 0 10px 30px rgba(0,0,0,.28); }
+    body[data-theme="dark"] .topbar { background: rgba(15,23,42,.96); }
+    body[data-theme="dark"] .quick-card, body[data-theme="dark"] .profile-box, body[data-theme="dark"] .passage-box,
+    body[data-theme="dark"] .q-card, body[data-theme="dark"] .opt-label, body[data-theme="dark"] .text-answer,
+    body[data-theme="dark"] .select-input, body[data-theme="dark"] textarea, body[data-theme="dark"] .transcript-box {
+      background: #1E293B; color: #F8FAFC;
+    }
+    body[data-theme="dark"] .para-row, body[data-theme="dark"] .q-text, body[data-theme="dark"] .quick-card strong,
+    body[data-theme="dark"] .nav-links a, body[data-theme="dark"] .section-head h2 { color: #F8FAFC; }
+    body[data-theme="dark"] .model-answer { background: #172554; border-color: #1D4ED8; }
+    body[data-theme="contrast"] { --bg: #000; --surface: #000; --text: #FFF; --muted: #FFF; --line: #FFF; --track-primary: #FFFF00; --track-primary-dark: #FFFF00; --track-primary-soft: #111; --track-border: #FFFF00; }
+    body[data-theme="contrast"] .topbar, body[data-theme="contrast"] .panel, body[data-theme="contrast"] .hero,
+    body[data-theme="contrast"] .q-card, body[data-theme="contrast"] .quick-card, body[data-theme="contrast"] .profile-box {
+      background: #000; color: #FFF; border-color: #FFFF00;
+    }
+    body[data-theme="contrast"] button, body[data-theme="contrast"] a, body[data-theme="contrast"] .section-head h2 { color: #FFFF00; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #certificate-print, #certificate-print * { visibility: visible !important; }
+      #certificate-print { display: block !important; position: absolute; inset: 0; padding: 28px; color: #111; background: #fff; font-family: Georgia, serif; }
+      #certificate-print h1 { margin: 0 0 10px; font-size: 28px; }
+      #certificate-print h2 { margin: 20px 0 8px; }
+      #certificate-print table { width: 100%; border-collapse: collapse; }
+      #certificate-print th, #certificate-print td { border: 1px solid #555; padding: 8px; text-align: left; }
+    }
+  </style>
+</head>
+<body data-track="academic">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 46 Q20 38 32 45 Q44 38 56 46 L52 52 Q42 45 32 51 Q22 45 12 52 Z" fill="#1B234A"/>
+          <path d="M32 43 Q19 32 16 14 Q26 22 32 39 Z" fill="#1B234A"/>
+          <path d="M32 42 Q26 26 27 8 Q35 20 32 40 Z" fill="#C92A2A"/>
+          <path d="M32 42 Q39 26 42 10 Q46 25 32 40 Z" fill="#1B234A"/>
+          <path d="M32 43 Q46 31 51 16 Q49 32 32 41 Z" fill="#C92A2A"/>
+        </svg>
+        <div>
+          <div class="brand-title">EngKitob</div>
+          <div class="brand-sub">KITOB Education Center</div>
+        </div>
+      </a>
+
+      <div class="track-switcher" role="group" aria-label="IELTS Track Switcher">
+        <button type="button" class="track-btn active" data-track-choice="academic" data-i18n="trackAcademic" onclick="switchTrack('academic')">Academic (Blue)</button>
+        <button type="button" class="track-btn" data-track-choice="general" data-i18n="trackGeneral" onclick="switchTrack('general')">General Training (Green)</button>
+      </div>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#top" data-i18n="navHome">Home</a>
+        <a href="#reading-section" data-i18n="navReading">Reading</a>
+        <a href="#listening-section" data-i18n="navListening">Listening</a>
+        <a href="#writing-section" data-i18n="navWriting">Writing</a>
+        <a href="#speaking-section" data-i18n="navSpeaking">Speaking</a>
+        <a href="#history-section" data-i18n="navHistory">History</a>
+      </nav>
+      <div class="preferences-bar" aria-label="Display preferences">
+        <label><span data-i18n="languageLabel">Language</span>
+          <select id="ui-language" class="select-input" aria-label="Interface language" onchange="setUILanguage(this.value)">
+            <option value="en">EN</option><option value="ru">RU</option><option value="tj">TJ</option><option value="uz">UZ</option>
+          </select>
+        </label>
+        <label><span data-i18n="fontLabel">Font</span>
+          <select id="font-size" class="select-input" aria-label="Font size" onchange="setFontSize(this.value)">
+            <option value="sm">S</option><option value="md" selected>M</option><option value="lg">L</option><option value="xl">XL</option>
+          </select>
+        </label>
+        <label><span data-i18n="themeLabel">Theme</span>
+          <select id="theme-select" class="select-input" aria-label="Color theme" onchange="setTheme(this.value)">
+            <option value="standard">Standard</option><option value="dark">Dark</option><option value="contrast">Contrast</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="track-banner" class="track-banner">
+      Active Track: IELTS Academic — Separate Tests, Separate Band Conversion Tables &amp; Isolated localStorage Progress
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div id="app-notice" class="app-notice" role="status" aria-live="polite"></div>
+    <!-- Hero with cleanly nested 2x2 Quick-Launcher and Aziz Karimov profile -->
+    <section class="hero">
+      <div>
+        <h1 id="hero-title">IELTS Academic Full Exam Simulator</h1>
+        <p id="hero-desc">
+          Complete Reading, Listening, Writing, and Speaking practice inside one responsive EngKitob workspace—with persistent drag-to-highlight, 1–40 flagging palette, dynamic examiner diagnostics, and a Locked Exam Mode with Anxiety Simulator.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-best-band">—</div>
+            <div class="stat-label">Best Band</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-tests-done">0</div>
+            <div class="stat-label">Tests Done</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-top-weakness">—</div>
+            <div class="stat-label">Top Mistake DNA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="quick-grid">
+          <button type="button" class="quick-card" onclick="document.getElementById('reading-section').scrollIntoView()">
+            <strong>Reading</strong>
+            <span>40 Qs · 60 min</span>
+          </button>
+          <button type="button" class="quick-card" onclick="document.getElementById('listening-section').scrollIntoView()">
+            <strong>Listening</strong>
+            <span>4 Sections · 4 Accents</span>
+          </button>
+          <button type="button" class="quick-card" onclick="document.getElementById('writing-section').scrollIntoView()">
+            <strong>Writing</strong>
+            <span>Task 1 &amp; 2 Examiner Rubric</span>
+          </button>
+          <button type="button" class="quick-card" onclick="document.getElementById('speaking-section').scrollIntoView()">
+            <strong>Speaking</strong>
+            <span>Parts 1–3 + Four-Criterion Rubric</span>
+          </button>
+          <div class="center-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64">
+              <path d="M8 46 Q20 38 32 45 Q44 38 56 46 L52 52 Q42 45 32 51 Q22 45 12 52 Z" fill="#FFFFFF"/>
+              <path d="M32 42 Q26 26 27 8 Q35 20 32 40 Z" fill="#EF4444"/>
+              <path d="M32 43 Q46 31 51 16 Q49 32 32 41 Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+        <div class="profile-box">
+          <div>
+            <strong id="candidate-name" style="color:var(--navy)">Aziz Karimov</strong>
+            <div style="font-size:0.74rem;color:var(--muted)">Target: Band 8.0 · Isolated Track Storage</div>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="btn btn-sm" onclick="printScoreReport()" data-i18n="printReport">Print Score Report</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="openRealExamModal()" data-i18n="lockedExam">Locked Exam Mode</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="analytics-grid" aria-label="Track analytics">
+      <div class="panel analytics-panel">
+        <div class="section-head"><h2 data-i18n="trendTitle">Band Score Trend</h2><span id="trend-track-label" class="q-type-tag"></span></div>
+        <svg id="band-trend-chart" class="trend-chart" viewBox="0 0 640 220" role="img" aria-label="Recent band score trend chart"></svg>
+        <p id="trend-empty" class="muted-copy">Complete a practice module to begin your track trend.</p>
+      </div>
+      <div class="panel analytics-panel goal-panel">
+        <h2 data-i18n="dailyGoal">Daily Study Goal</h2>
+        <svg class="goal-ring" viewBox="0 0 140 140" role="img" aria-label="Daily study goal progress">
+          <circle class="goal-ring-track" cx="70" cy="70" r="58"></circle>
+          <circle id="daily-goal-ring" class="goal-ring-value" cx="70" cy="70" r="58"></circle>
+          <text id="daily-goal-count" x="70" y="77" text-anchor="middle">0/3</text>
+        </svg>
+        <p id="daily-goal-status">Complete any 3 different skill practices today.</p>
+      </div>
+    </section>
+
+    <!-- 1. READING SECTION -->
+    <section id="reading-section" class="panel">
+      <div class="section-head">
+        <h2 data-i18n="readingTitle">1. IELTS Reading Studio</h2>
+        <div class="controls-group">
+          <div id="reading-timer" class="timer-pill" aria-live="polite">60:00</div>
+          <button type="button" class="btn" id="reading-timer-btn" onclick="toggleReadingTimer()">Start Timer</button>
+          <button type="button" class="btn" onclick="resetReading()">Reset</button>
+          <button type="button" class="btn btn-danger" onclick="submitReading(false)">Finish &amp; Check 40 Qs</button>
+        </div>
+      </div>
+
+      <div id="reading-warning" class="warning-banner" role="alert">
+        5 MINUTES REMAINING — Review flagged questions in the 1–40 palette. Test auto-submits at 00:00.
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <label for="reading-paper-select" style="font-weight:700;font-size:0.84rem;color:var(--navy)">Paper:</label>
+          <select id="reading-paper-select" class="select-input" onchange="changeReadingPaper(this.value)"></select>
+          <button type="button" class="btn btn-sm" onclick="clearReadingHighlights()">Clear Highlights</button>
+          <button type="button" class="btn btn-sm" onclick="addPassageNote()" data-i18n="addStickyNote">+ Sticky Note</button>
+        </div>
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:600">Select text to highlight · Click highlight to remove</span>
+      </div>
+
+      <div id="reading-tabs" class="tabs" role="tablist"></div>
+
+      <div class="split-workspace" id="reading-split-workspace">
+        <article id="reading-passage-box" class="passage-box" aria-label="Reading Passage"></article>
+        <div id="reading-splitter" class="split-divider" role="separator" aria-label="Resize passage and questions panes" aria-orientation="vertical" tabindex="0"></div>
+        <div id="reading-questions-box" class="questions-box" aria-label="Reading Questions"></div>
+      </div>
+      <div id="reading-notes" class="reading-notes" aria-label="Passage sticky notes"></div>
+
+      <div class="palette-wrap">
+        <div class="palette-header">
+          <div id="reading-palette-status">0 / 40 Answered · 0 Flagged</div>
+          <div class="legend">
+            <span><i class="dot" style="background:#059669"></i> Answered</span>
+            <span><i class="dot" style="background:#DC2626"></i> Unanswered</span>
+            <span><i class="dot" style="background:#D97706"></i> Flagged</span>
+          </div>
+        </div>
+        <div id="reading-palette" class="palette-grid"></div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:700;color:var(--track-primary-dark)">Raw score to band conversion table</summary>
+          <div id="reading-conversion-table"></div>
+          <small>Practice estimates use this track's conversion table; official thresholds may vary slightly by test version.</small>
+        </details>
+      </div>
+
+      <div id="reading-report" class="report-box">
+        <h3 style="color:var(--navy);margin-bottom:10px">Reading Examiner Report &amp; Mistake DNA</h3>
+        <div id="reading-report-summary" class="summary-grid"></div>
+        <div id="reading-dna-grid" class="dna-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. LISTENING SECTION -->
+    <section id="listening-section" class="panel">
+      <div class="section-head">
+        <h2 data-i18n="listeningTitle">2. IELTS Listening Lab (4 Sections · 4 Accents)</h2>
+        <div class="controls-group">
+          <select id="accent-select" class="select-input" aria-label="Accent Switcher">
+            <option value="en-GB">British (UK)</option>
+            <option value="en-AU">Australian (AU)</option>
+            <option value="en-US">American (US)</option>
+            <option value="en-CA">Canadian (CA)</option>
+          </select>
+          <button type="button" class="btn btn-primary" onclick="playListeningAudio()">Play Audio</button>
+          <button type="button" class="btn" onclick="stopListeningAudio()">Stop</button>
+          <button type="button" class="btn" onclick="toggleTranscript()">Transcript</button>
+          <button type="button" class="btn btn-danger" onclick="checkListening()">Check Listening</button>
+          <label class="btn file-loader"><span data-i18n="loadMP3">Load Local MP3</span>
+            <input id="local-audio-file" type="file" accept="audio/*" aria-label="Load local audio file" onchange="loadListeningAudio(this.files[0])" />
+          </label>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <label for="listening-paper-select" style="font-weight:700;font-size:0.84rem;color:var(--navy)">Exam:</label>
+          <select id="listening-paper-select" class="select-input" onchange="changeListeningPaper(this.value)"></select>
+        </div>
+        <div id="listening-status" style="font-size:0.82rem;font-weight:700;color:var(--muted)">Ready · Web Speech Accent Engine</div>
+      </div>
+
+      <div id="listening-transcript" class="transcript-box"></div>
+      <audio id="local-audio-player" class="local-audio-player" controls hidden></audio>
+      <div id="listening-questions" style="margin-top:12px"></div>
+      <div id="listening-report" class="report-box"></div>
+    </section>
+
+    <!-- 3. WRITING SECTION -->
+    <section id="writing-section" class="panel">
+      <div class="section-head">
+        <h2 data-i18n="writingTitle">3. IELTS Writing Examiner (Task 1 &amp; Task 2)</h2>
+        <div class="controls-group">
+          <button type="button" class="btn" onclick="toggleWritingModel()" data-i18n="showModel">Show Band 9 Model Answer</button>
+          <button type="button" class="btn btn-primary" onclick="checkWriting()" data-i18n="checkWriting">Check My Writing</button>
+        </div>
+      </div>
+      <div id="writing-task-tabs" class="tabs"></div>
+      <div id="writing-prompt-box" style="padding:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;font-size:0.92rem"></div>
+      <div id="writing-structure-guide" class="writing-guide"></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px">
+        <span id="writing-target-label">Target: 250+ words</span>
+        <span id="writing-word-count" style="color:var(--track-primary-dark)">0 words</span>
+      </div>
+      <textarea id="writing-input" class="exam-textarea" placeholder="Write your IELTS response here" oninput="updateWritingWordCount()"></textarea>
+      <div id="writing-model" class="model-answer"></div>
+      <div id="writing-report" class="report-box"></div>
+    </section>
+
+    <!-- 4. SPEAKING SECTION -->
+    <section id="speaking-section" class="panel">
+      <div class="section-head">
+        <h2 data-i18n="speakingTitle">4. IELTS Speaking Studio (Parts 1–3)</h2>
+        <div class="controls-group">
+          <button type="button" class="btn" onclick="startSpeakingTimer(60, 'Prep Time')" data-i18n="prepTimer">1-Min Prep</button>
+          <button type="button" class="btn" onclick="startSpeakingTimer(120, 'Speaking Time')" data-i18n="speakTimer">2-Min Speak</button>
+          <div id="speaking-timer" class="timer-pill">01:00</div>
+          <button type="button" class="btn" onclick="stopSpeakingTimer()">Stop Timer</button>
+          <button type="button" class="btn btn-primary" onclick="checkSpeaking()" data-i18n="evaluateResponse">Evaluate Response</button>
+        </div>
+      </div>
+      <div id="speaking-prompt-box" style="padding:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;font-size:0.92rem"></div>
+      <label for="pronunciation-rating" style="display:block;font-size:0.84rem;font-weight:700;margin:10px 0 6px">Pronunciation self-rating (1–9, since typed responses contain no audio)</label>
+      <select id="pronunciation-rating" class="select-input" aria-label="Pronunciation self-rating" onchange="persistCurrentTrackProgress()">
+        <option value="4">4 — frequent difficulty being understood</option>
+        <option value="5">5 — generally understandable, uneven control</option>
+        <option value="6" selected>6 — clear overall with some lapses</option>
+        <option value="7">7 — clear and well controlled</option>
+        <option value="8">8 — consistently clear, flexible delivery</option>
+        <option value="9">9 — effortless intelligibility and natural control</option>
+      </select>
+      <textarea id="speaking-input" class="exam-textarea" placeholder="Type a spoken-response transcript or key points for four-criterion examiner feedback" oninput="persistCurrentTrackProgress()"></textarea>
+      <div id="speaking-report" class="report-box"></div>
+    </section>
+
+    <!-- 5. SCORE HISTORY -->
+    <section id="history-section" class="panel">
+      <div class="section-head">
+        <h2 id="history-title">Academic Track — Saved Score History</h2>
+        <button type="button" class="btn btn-sm" onclick="clearTrackHistory()">Clear Current Track History</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Module</th>
+              <th>Score / Words</th>
+              <th>Band</th>
+              <th>Notes / Top Mistake DNA</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="5" style="color:var(--muted)">No completed tests yet for this track.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="certificate-print" class="print-certificate" aria-label="Printable IELTS score report"></section>
+  </main>
+
+  <!-- Full-Screen Locked Real Exam Modal + Anxiety Simulator -->
+  <div id="real-exam-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Locked IELTS Exam Mode">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2>Locked Real Exam Mode</h2>
+        <button type="button" class="btn btn-sm" onclick="toggleExamAnxietyMode()" id="anxiety-toggle-btn">Anxiety Simulator: OFF</button>
+      </div>
+      <p style="color:#CBD5E1;font-size:0.9rem;margin-top:6px">
+        Simulates real computer-based IELTS exam pressure. No pausing; a crimson warning triggers at 5:00 remaining and the session auto-submits at 00:00.
+      </p>
+      <div id="locked-modal-timer" class="modal-timer">60:00</div>
+      <div id="locked-warning" style="display:none;background:#DC2626;padding:10px 14px;border-radius:10px;font-weight:800;margin-bottom:14px">
+        5 MINUTES LEFT — Final check before automatic submission!
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" onclick="startLockedExam()">Start 60-Min Locked Clock</button>
+        <button type="button" class="btn btn-danger" onclick="finishLockedExam()">Submit &amp; Exit</button>
+        <button type="button" class="btn" onclick="closeRealExamModal()" id="close-exam-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div><strong>EngKitob · KITOB Education Center</strong> — Dual-Track IELTS Preparation Platform (Academic &amp; General Training)</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;text-decoration:none;font-weight:700;font-size:0.8rem">Telegram Channel</a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;text-decoration:none;font-weight:700;font-size:0.8rem">WhatsApp Support</a>
+        <a href="#top" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#C92A2A;color:#fff;text-decoration:none;font-weight:700;font-size:0.8rem">Back to Top</a>
+      </div>
+      <div style="font-size:0.75rem;color:#94A3B8">&copy; 2026 KITOB Education Center. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'engkitob_v4_dual_track_state';
+
+    const READING_BANDS = {
+      academic: [
+        { min: 39, max: 40, band: 9.0 }, { min: 37, max: 38, band: 8.5 },
+        { min: 35, max: 36, band: 8.0 }, { min: 33, max: 34, band: 7.5 },
+        { min: 30, max: 32, band: 7.0 }, { min: 27, max: 29, band: 6.5 },
+        { min: 23, max: 26, band: 6.0 }, { min: 19, max: 22, band: 5.5 },
+        { min: 15, max: 18, band: 5.0 }, { min: 13, max: 14, band: 4.5 },
+        { min: 10, max: 12, band: 4.0 }, { min: 1, max: 9, band: 3.5 },
+        { min: 0, max: 0, band: 0.0 }
+      ],
+      general: [
+        { min: 40, max: 40, band: 9.0 }, { min: 39, max: 39, band: 8.5 },
+        { min: 37, max: 38, band: 8.0 }, { min: 36, max: 36, band: 7.5 },
+        { min: 34, max: 35, band: 7.0 }, { min: 32, max: 33, band: 6.5 },
+        { min: 30, max: 31, band: 6.0 }, { min: 27, max: 29, band: 5.5 },
+        { min: 23, max: 26, band: 5.0 }, { min: 19, max: 22, band: 4.5 },
+        { min: 15, max: 18, band: 4.0 }, { min: 1, max: 14, band: 3.5 },
+        { min: 0, max: 0, band: 0.0 }
+      ]
+    };
+
+    function getReadingBand(raw, track) {
+      const score = Math.max(0, Math.min(40, Number(raw) || 0));
+      const row = READING_BANDS[track].find(item => score >= item.min && score <= item.max);
+      return row ? row.band : 0;
+    }
+
+    function renderReadingConversionTable() {
+      const rows = READING_BANDS[activeTrack].filter(row => row.max > 0);
+      document.getElementById('reading-conversion-table').innerHTML =
+        `<table class="conversion-table"><caption>${activeTrack === 'academic' ? 'Academic' : 'General Training'} reading conversion</caption><thead><tr><th>Correct answers</th><th>Estimated band</th></tr></thead><tbody>${rows.map(row =>
+          `<tr><td>${row.min === row.max ? row.min : `${row.min}–${row.max}`}</td><td>${row.band.toFixed(1)}</td></tr>`
+        ).join('')}</tbody></table>`;
+    }
+
+    /* Deduplicated Dual-Track Data Bank */
+    const DATA_BANK = {
+      academic: {
+        reading: [
+          {
+            id: 'acad-r1',
+            title: 'Academic Reading Paper 1: Chronobiology, Urban Forests & Quantum Sensors',
+            passages: [
+              {
+                title: 'Passage 1: Chronobiology and Shift Work',
+                meta: 'Academic · Paragraphs A–F · Questions 1–13',
+                paragraphs: [
+                  { label: 'A', text: 'For most of human history, daily life was governed by the sun. Modern industrial economies rely heavily on round-the-clock operations in hospitals, aviation, and logistics. Roughly one fifth of the global workforce now works irregular or night shifts. Such schedules keep essential services operating, but they require people to be active at times when the body is normally preparing for sleep. Researchers therefore examine how work patterns can be arranged to reduce strain without interrupting public services.' },
+                  { label: 'B', text: 'Inside the brain sits the suprachiasmatic nucleus (SCN), a cluster of roughly 20,000 neurons acting as the master circadian clock. Light detected by retinal cells signals the SCN to suppress melatonin during the day and release it after dusk. The clock coordinates daily changes in temperature, alertness and hormone release. It does not work in isolation: meal timing and social routines also influence sleep, although light is its strongest external signal. A rapid change in a work schedule can leave this internal rhythm temporarily out of step with local time.' },
+                  { label: 'C', text: 'Chronic circadian misalignment impairs reaction speed, working memory, and emotional regulation among long-term night employees. These effects are not always obvious to the worker, which is why supervisors are encouraged to consider fatigue when assigning safety-critical tasks. A short break may restore subjective alertness without fully correcting slower responses. Researchers also distinguish temporary tiredness after one demanding shift from persistent disruption across months or years.' },
+                  { label: 'D', text: 'Insulin sensitivity declines when meals are eaten at 3:00 a.m., explaining why shift workers face higher statistical risks of type 2 diabetes. The timing of food appears to matter as well as its quantity, because the body processes nutrients differently across the day-night cycle. This finding describes an increased risk across groups rather than a diagnosis for every individual. Regular meal breaks and access to nutritious food are practical workplace measures, though they cannot remove every health effect associated with night work.' },
+                  { label: 'E', text: 'Forward-rotating shifts—morning to afternoon to night—align more naturally with the human biological clock, which slightly exceeds 24 hours. Moving the start time later from one shift to the next generally asks workers to delay sleep rather than repeatedly advance it. The difference may seem small, but predictable rotations give the body more opportunity to adjust. Employers still need to protect recovery time between shifts and avoid making a preferred rotation excessively long.' },
+                  { label: 'F', text: 'Blue-enriched overhead lighting early in a night shift improves alertness, while amber-tinted glasses on the commute home prevent morning sunlight from delaying sleep. Lighting should be matched to the time of day: bright exposure can help during the working period, whereas a dark, quiet bedroom supports rest after it. Glasses are only one part of a routine and must not make driving unsafe. Consistency in the commute, sleeping environment and daily schedule can reinforce the benefit of carefully timed light.' }
+                ],
+                questions: [
+                  { num: 1, type: 'True/False/Not Given', text: 'Roughly 20% of workers worldwide work irregular or night shifts.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph A states roughly one fifth (20%).' },
+                  { num: 2, type: 'True/False/Not Given', text: 'The SCN contains over one million neurons.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Paragraph B states roughly 20,000 neurons.' },
+                  { num: 3, type: 'True/False/Not Given', text: 'Daylight suppresses melatonin production via retinal signals.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph B explicitly confirms this.' },
+                  { num: 4, type: 'True/False/Not Given', text: 'Night-shift nurses earn double the salary of daytime nurses.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Salaries are not mentioned.' },
+                  { num: 5, type: 'True/False/Not Given', text: 'Backward-rotating shifts fit the biological clock better than forward-rotating ones.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Paragraph E says forward-rotating shifts align more naturally.' },
+                  { num: 6, type: 'Matching Information', text: 'Which paragraph mentions amber-tinted glasses?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Paragraph F mentions amber-tinted glasses.' },
+                  { num: 7, type: 'Matching Information', text: 'Which paragraph discusses insulin sensitivity at 3:00 a.m.?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Paragraph D mentions declining insulin sensitivity.' },
+                  { num: 8, type: 'Matching Information', text: 'Which paragraph notes impaired working memory?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'C', exp: 'Paragraph C lists working memory.' },
+                  { num: 9, type: 'Matching Information', text: 'Which paragraph lists hospitals and aviation as 24-hour industries?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'A', exp: 'Paragraph A gives those examples.' },
+                  { num: 10, type: 'Note Completion', text: 'The master clock is the suprachiasmatic ______.', inputType: 'text', answer: 'nucleus', exp: 'Paragraph B names it the suprachiasmatic nucleus.' },
+                  { num: 11, type: 'Note Completion', text: 'Lighting early in a night shift should be ______-enriched.', inputType: 'text', answer: 'blue', exp: 'Paragraph F specifies blue-enriched lighting.' },
+                  { num: 12, type: 'Multiple Choice', text: 'Why do forward-rotating shifts work better?', options: ['A. Shorter shifts', 'B. Human clock slightly exceeds 24 hours', 'C. Stops melatonin', 'D. No light needed'], answer: 'B', exp: 'Paragraph E states the clock slightly exceeds 24 hours.' },
+                  { num: 13, type: 'Multiple Choice', text: 'Why wear amber glasses on the commute home?', options: ['A. Night vision', 'B. Block morning light from delaying sleep', 'C. Boost insulin', 'D. Fashion'], answer: 'B', exp: 'Paragraph F explains this purpose.' }
+                ]
+              },
+              {
+                title: 'Passage 2: Urban Forests and Heat Islands',
+                meta: 'Academic · Paragraphs A–F · Questions 14–26',
+                paragraphs: [
+                  { label: 'A', text: 'Dark asphalt and concrete rooftops make downtown districts 4 to 7 degrees Celsius warmer than surrounding rural areas—the urban heat island effect. Roads and buildings absorb solar energy during the day and release it slowly after sunset, while the countryside cools more quickly. The difference is most noticeable during hot weather and can increase demand for air conditioning. It is not uniform across a city: the amount of shade, building density and nearby water all influence local temperatures.' },
+                  { label: 'B', text: 'Urban forests cool cities by shading pavement and releasing water vapor through leaf pores in a process called evapotranspiration. Shade reduces the amount of solar radiation reaching walls and roads, while evaporation transfers heat from the surrounding air. Trees also make walking routes more comfortable and can intercept some rain before it reaches drains. Their cooling effect depends on species, canopy size, water availability and the condition of the surrounding soil, so simply counting planted trunks gives an incomplete picture.' },
+                  { label: 'C', text: 'Planting a single species such as elm leaves cities vulnerable when invasive fungal diseases strike; species diversity is essential. A disease that spreads rapidly through a uniform population can remove much of a city’s canopy in only a few seasons. Planners therefore mix species with different growth habits and tolerances, while selecting trees suited to local conditions. Diversity does not guarantee that no tree will become ill, but it reduces the chance that one pest will cause widespread damage.' },
+                  { label: 'D', text: 'Mature shade trees require uncompacted soil beneath sidewalks to store rainwater and oxygen; otherwise roots lift paving stones. Construction equipment can compress soil into a dense layer that prevents water and air from reaching roots. When a tree is planted in a restricted pit, roots may grow towards the surface in search of both. Designers can provide connected soil trenches and permeable surfaces, allowing roots to spread without forcing pavement upward.' },
+                  { label: 'E', text: 'Every dollar invested in canopy maintenance returns two to five dollars in benefits such as lower air-conditioning demand and reduced stormwater runoff. The estimate includes savings that are not always visible in a parks department budget, including cooler buildings and less pressure on drainage systems. Young trees need watering and pruning before they provide a full canopy, so cities must plan for maintenance as well as planting. The return varies by location and by how benefits are measured.' },
+                  { label: 'F', text: 'Several cities use satellite thermal maps to prioritize tree planting in low-income neighborhoods lacking park space. A map can reveal blocks where surface temperatures are high and shade is scarce, helping planners direct limited funds towards areas with greater exposure. Residents are consulted because a planting plan must account for pavements, underground services and community preferences. Remote sensing identifies possible priorities, but field visits are still needed to decide which sites can support healthy trees.' }
+                ],
+                questions: [
+                  { num: 14, type: 'True/False/Not Given', text: 'Downtown zones can be up to 7°C warmer than rural areas.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph A states 4 to 7 degrees Celsius warmer.' },
+                  { num: 15, type: 'True/False/Not Given', text: 'Evapotranspiration absorbs water vapor from city air.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Paragraph B states trees release water vapor.' },
+                  { num: 16, type: 'True/False/Not Given', text: 'Lack of species diversity worsened elm disease losses.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph C confirms this.' },
+                  { num: 17, type: 'True/False/Not Given', text: 'Cities spend over 10% of their budget on trees.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Not mentioned in the text.' },
+                  { num: 18, type: 'Matching Information', text: 'Which paragraph mentions satellite thermal maps?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Paragraph F mentions thermal maps.' },
+                  { num: 19, type: 'Matching Information', text: 'Which paragraph estimates economic returns per dollar?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E gives the $2–$5 return.' },
+                  { num: 20, type: 'Matching Information', text: 'Which paragraph explains roots lifting paving stones?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Paragraph D explains soil constraints.' },
+                  { num: 21, type: 'Note Completion', text: 'Trees cool air by releasing water vapor via ______.', inputType: 'text', answer: 'evapotranspiration', exp: 'Paragraph B defines evapotranspiration.' },
+                  { num: 22, type: 'Note Completion', text: 'Planners stress species ______ to resist disease.', inputType: 'text', answer: 'diversity', exp: 'Paragraph C names species diversity.' },
+                  { num: 23, type: 'Note Completion', text: 'Each dollar spent yields two to ______ dollars back.', inputType: 'text', answer: 'five', exp: 'Paragraph E states two to five.' },
+                  { num: 24, type: 'Multiple Choice', text: 'What happens without uncompacted soil?', options: ['A. Faster cooling', 'B. Roots lift pavement', 'C. Disease immunity', 'D. No rain needed'], answer: 'B', exp: 'Paragraph D states roots lift paving stones.' },
+                  { num: 25, type: 'Multiple Choice', text: 'Which is NOT a listed benefit in Paragraph E?', options: ['A. Lower AC demand', 'B. Reduced runoff', 'C. Higher taxes', 'D. All listed'], answer: 'C', exp: 'Higher taxes are not mentioned.' },
+                  { num: 26, type: 'Multiple Choice', text: 'Why are thermal maps used?', options: ['A. Find pipes', 'B. Target hotter underserved areas', 'C. Measure asphalt', 'D. Track birds'], answer: 'B', exp: 'Paragraph F states low-income neighborhoods lacking parks.' }
+                ]
+              },
+              {
+                title: 'Passage 3: Quantum Sensors in Navigation',
+                meta: 'Academic · Paragraphs A–F · Questions 27–40',
+                paragraphs: [
+                  { label: 'A', text: 'Satellite signals like GPS are extremely weak on Earth, making them vulnerable to unintentional interference or deliberate jamming. Buildings, terrain and atmospheric conditions can also reduce reception in particular locations. Navigation systems usually combine satellite readings with other measurements, but a prolonged loss of signal can still create uncertainty. This has encouraged engineers to explore sensors that can estimate movement independently and continue operating when external radio signals are unavailable.' },
+                  { label: 'B', text: 'Quantum inertial sensors trap ultra-cold atoms in a vacuum and observe their wave behavior without needing external signals. A carefully controlled sequence of laser pulses allows the atoms to act as exceptionally sensitive reference points. Their measured phase changes as the device accelerates or rotates, providing information about movement. The equipment is more complex than a conventional sensor, but its measurements are linked to stable physical properties rather than a signal transmitted from space.' },
+                  { label: 'C', text: 'Classical accelerometers accumulate drift errors, whereas atomic sensors rely on immutable physical constants. A small measurement error in a conventional unit can build up each time the device estimates a change in position, so its calculated route gradually diverges from reality. Calibration and corrections limit this effect but do not eliminate it. Atomic measurements offer a different reference, although a complete navigation system still needs reliable engineering and careful interpretation of its data.' },
+                  { label: 'D', text: 'In 2024 maritime trials, a compact quantum compass navigated reliably even with satellite receivers switched off. The test took place on a working vessel, where researchers compared the instrument’s estimated movement with independent reference measurements. The result demonstrated that the technology can operate without a live satellite link under trial conditions. It was an important demonstration rather than evidence that every vehicle can already use the instrument as a routine replacement.' },
+                  { label: 'E', text: 'Commercialization hurdles include high cost, power draw, and sensitivity to intense vibrations in helicopters and trucks. Laboratory equipment can be isolated from disturbance, but a practical unit must survive movement, temperature changes and limited access to power. Miniaturisation may reduce size, yet it can make thermal management and vibration control harder. Engineers are testing mounting systems and improved components; until these challenges are addressed, the technology is more suitable for specialized trials than mass deployment.' },
+                  { label: 'F', text: 'Specialists predict a hybrid future where GPS handles routine positioning and quantum units act as an unjammable backup. In this arrangement, the two systems can cross-check each other: satellite positioning supplies frequent updates, while an inertial instrument bridges periods when those updates are missing. Such a combination could improve resilience for ships, aircraft and emergency services. The forecast is not that quantum devices will immediately replace GPS, but that their complementary strengths may make navigation more dependable.' }
+                ],
+                questions: [
+                  { num: 27, type: 'Yes/No/Not Given', text: 'GPS signals are vulnerable because they are weak on Earth.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph A confirms this.' },
+                  { num: 28, type: 'Yes/No/Not Given', text: 'Quantum sensors require constant satellite links.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph B says no external signal.' },
+                  { num: 29, type: 'Yes/No/Not Given', text: 'Classical accelerometers accumulate drift errors.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph C states this directly.' },
+                  { num: 30, type: 'Yes/No/Not Given', text: 'Quantum compasses are standard on all commercial jets.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Not mentioned.' },
+                  { num: 31, type: 'Yes/No/Not Given', text: 'Experts think quantum sensors will completely replace GPS in 5 years.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph F predicts a hybrid future.' },
+                  { num: 32, type: 'Matching Information', text: 'Which paragraph mentions the 2024 ocean trial?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Paragraph D reports the trial.' },
+                  { num: 33, type: 'Matching Information', text: 'Which paragraph mentions cost and vibration hurdles?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E lists those hurdles.' },
+                  { num: 34, type: 'Matching Information', text: 'Which paragraph mentions ultra-cold atoms in a vacuum?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'B', exp: 'Paragraph B describes the atoms.' },
+                  { num: 35, type: 'Summary Completion', text: 'Quantum devices track ultra-cold ______ as waves.', inputType: 'text', answer: 'atoms', exp: 'Paragraph B says atoms.' },
+                  { num: 36, type: 'Summary Completion', text: 'Classical devices suffer from ______ errors.', inputType: 'text', answer: 'drift', exp: 'Paragraph C says drift.' },
+                  { num: 37, type: 'Summary Completion', text: 'Experts expect a ______ future.', inputType: 'text', answer: 'hybrid', exp: 'Paragraph F says hybrid.' },
+                  { num: 38, type: 'Multiple Choice', text: 'What happened in the 2024 trial?', options: ['A. Failed in storms', 'B. Navigated without satellite receivers', 'C. Moved orbits', 'D. Used old compass'], answer: 'B', exp: 'Paragraph D confirms receivers were off.' },
+                  { num: 39, type: 'Multiple Choice', text: 'What affects prototypes in helicopters?', options: ['A. Pressure', 'B. Intense vibrations', 'C. Fuel', 'D. Solar flares'], answer: 'B', exp: 'Paragraph E mentions vibrations.' },
+                  { num: 40, type: 'Multiple Choice', text: 'Expected near-term role for quantum units?', options: ['A. Gaming', 'B. Unjammable backup', 'C. Batteries', 'D. Satellites'], answer: 'B', exp: 'Paragraph F describes an unjammable backup.' }
+                ]
+              }
+            ]
+          }
+        ],
+        listening: [
+          {
+            id: 'acad-l1',
+            title: 'Listening Exam 2: Marine Biology Field Station (Full 4 Sections)',
+            transcript: 'Section 1: Receptionist: Good morning, Marine Field Station. Caller: Hello, I am booking a three-night research cabin starting June 14. Receptionist: Cabin 7 is available at $85 per night, and the lab safety briefing starts at 9:00 a.m. Section 2: Guide: Welcome to the harbour tour. Electric shuttle boats depart every 20 minutes from Pier B. Please wear life vests near the tidal dock. Section 3: Student A: For our seagrass essay, should we focus on carbon storage? Student B: Yes, meadows bury carbon up to 35 times faster than tropical rainforests. Section 4: Lecturer: Today we examine coastal sponge-city architecture. Permeable pavements reduce flash-flood peaks by diverting rainwater directly into underground gravel reservoirs.',
+            questions: [
+              { num: 1, text: 'Which cabin number is available starting June 14?', answer: '7', exp: 'Section 1 mentions Cabin 7.' },
+              { num: 2, text: 'What time does the lab safety briefing begin?', answer: '9:00', exp: 'Section 1 states 9:00 a.m.' },
+              { num: 3, text: 'Which pier do electric shuttle boats depart from?', answer: 'B', exp: 'Section 2 specifies Pier B.' },
+              { num: 4, text: 'How many times faster can seagrass meadows bury carbon?', answer: '35', exp: 'Section 3 states 35 times faster.' },
+              { num: 5, text: 'What type of pavements reduce flash-flood peaks?', answer: 'permeable', exp: 'Section 4 mentions permeable pavements.' }
+            ]
+          },
+          {
+            id: 'acad-l2',
+            title: 'Listening Exam 3: Archaeological Field School (Full 4 Sections)',
+            transcript: 'Section 1: Coordinator: Welcome to the Bronze Age dig registration. The tool deposit is $40, fully refunded when you return your trowel. Section 2: Site Lead: Trench 3 is restricted to certified surveyors because of unstable limestone edges. Section 3: Tutor: Compare radiocarbon dates from charcoal samples rather than surface pottery shards. Section 4: Lecturer: Ancient metallurgy relied on tin-copper alloys mixed at roughly a 1-to-9 ratio to produce durable bronze blades.',
+            questions: [
+              { num: 1, text: 'How much is the refundable tool deposit (in dollars)?', answer: '40', exp: 'Section 1 says $40.' },
+              { num: 2, text: 'Which trench is restricted to certified surveyors?', answer: '3', exp: 'Section 2 says Trench 3.' },
+              { num: 3, text: 'Which sample type gives better radiocarbon dates?', answer: 'charcoal', exp: 'Section 3 recommends charcoal samples.' },
+              { num: 4, text: 'Bronze mixed tin and copper at roughly a 1-to-___ ratio.', answer: '9', exp: 'Section 4 mentions 1-to-9.' }
+            ]
+          }
+        ],
+        writing: [
+          {
+            id: 'acad-w1',
+            label: 'Task 1 (Report)',
+            target: 150,
+            prompt: 'Write a report summarizing the shift in renewable electricity generation from 2015 (22%) to 2025 (48%), noting that solar grew fastest while coal declined.',
+            model: 'Overall, renewable electricity generation more than doubled between 2015 and 2025, rising from 22% to 48% of total output. Solar power recorded the steepest expansion, whereas coal fell steadily across the decade.'
+          },
+          {
+            id: 'acad-w2',
+            label: 'Task 2 (Essay)',
+            target: 250,
+            prompt: 'Some people argue universities should prioritize practical job skills over theoretical research. To what extent do you agree or disagree?',
+            model: 'While practical skills undoubtedly enhance immediate employability, theoretical research remains the foundation of long-term innovation. Therefore, modern universities should integrate both disciplines rather than sacrificing one for the other.'
+          }
+        ],
+        speaking: {
+          prompt: 'Part 2 Cue Card: Describe a scientific discovery or piece of technology that changed how people study or work. Explain what it is, how you use it, and why it matters.'
+        }
+      },
+      general: {
+        reading: [
+          {
+            id: 'gen-r1',
+            title: 'General Training Paper 1: Everyday Notices, Workplace Policies & Repair Cafés',
+            passages: [
+              {
+                title: 'Section 1: Everyday Community & Service Notices',
+                meta: 'General Training · Paragraphs A–F · Questions 1–14',
+                paragraphs: [
+                  { label: 'A', text: 'Meadowbrook Library: Starting Monday, weekday hours extend to 8:00 p.m. Study rooms may be reserved online up to seven days in advance at no charge.' },
+                  { label: 'B', text: 'Riverside Recycling: Accepted items include glass bottles, flattened cardboard, and aluminum cans. Electronics must go to the Central Depot.' },
+                  { label: 'C', text: 'Oakwood Pool Pass: $45/month for residents and $60/month for non-residents. Passes auto-renew unless cancelled 10 days before billing.' },
+                  { label: 'D', text: 'City Rail Maintenance: Replacement buses depart every 15 minutes from Bay 4 outside Northgate Station.' },
+                  { label: 'E', text: 'Sunnyvale Dental Clinic: New patients receive a 20% discount. Missed appointments without 24 hours notice incur a $25 fee.' },
+                  { label: 'F', text: 'Farmers Market: Open Sundays 7:30 a.m. to 1:00 p.m. Bringing reusable tote bags is encouraged.' }
+                ],
+                questions: [
+                  { num: 1, type: 'True/False/Not Given', text: 'Study rooms at the library cost $10 to book.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Notice A says at no charge.' },
+                  { num: 2, type: 'True/False/Not Given', text: 'Flattened cardboard is accepted at Riverside Recycling.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Notice B confirms it.' },
+                  { num: 3, type: 'True/False/Not Given', text: 'Old laptops can be left at Riverside Recycling.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Electronics must go to the Central Depot.' },
+                  { num: 4, type: 'True/False/Not Given', text: 'Non-residents pay $15 more per month than residents.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: '$60 minus $45 equals $15.' },
+                  { num: 5, type: 'True/False/Not Given', text: 'Replacement buses run every 15 minutes.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Notice D states every 15 minutes.' },
+                  { num: 6, type: 'Matching Information', text: 'Which notice mentions a $25 cancellation fee?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Notice E mentions $25.' },
+                  { num: 7, type: 'Matching Information', text: 'Which notice encourages reusable bags?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Notice F mentions reusable tote bags.' },
+                  { num: 8, type: 'Matching Information', text: 'Which notice mentions auto-renewal?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'C', exp: 'Notice C explains auto-renewal.' },
+                  { num: 9, type: 'Note Completion', text: 'Replacement buses depart from Bay ______.', inputType: 'text', answer: '4', exp: 'Notice D states Bay 4.' },
+                  { num: 10, type: 'Note Completion', text: 'New dental patients get ______% off.', inputType: 'text', answer: '20', exp: 'Notice E states 20%.' },
+                  { num: 11, type: 'Note Completion', text: 'Market opens Sundays at 7:30 ______.', inputType: 'text', answer: 'a.m.', exp: 'Notice F says 7:30 a.m.' },
+                  { num: 12, type: 'Multiple Choice', text: 'Max advance booking for study rooms?', options: ['A. 2 days', 'B. 5 days', 'C. 7 days', 'D. 14 days'], answer: 'C', exp: 'Notice A says seven days.' },
+                  { num: 13, type: 'True/False/Not Given', text: 'Library weekend hours are changing.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Only weekday hours are mentioned here.' },
+                  { num: 14, type: 'True/False/Not Given', text: 'The Farmers Market sells organic honey.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Not specified in the notice.' }
+                ]
+              },
+              {
+                title: 'Section 2: Workplace Policies',
+                meta: 'General Training · Paragraphs A–F · Questions 15–27',
+                paragraphs: [
+                  { label: 'A', text: 'Hybrid Work: Staff may work remotely two days weekly after a 90-day probation. Tuesdays are office anchor days.' },
+                  { label: 'B', text: 'Annual Leave: 20 paid days per year. Leave over three days needs two weeks advance notice.' },
+                  { label: 'C', text: 'Expenses: Itemized receipts are repaid in 14 business days.' },
+                  { label: 'D', text: 'IT Security: Laptops lock automatically after five minutes of inactivity.' },
+                  { label: 'E', text: 'Training Stipend: $800 per year for line-manager approved courses.' },
+                  { label: 'F', text: 'Cycle-to-Work: Secure bike racks, Level 1 showers, and 50% off bike checks.' }
+                ],
+                questions: [
+                  { num: 15, type: 'True/False/Not Given', text: 'New hires can work remotely immediately.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Requires 90-day probation first.' },
+                  { num: 16, type: 'True/False/Not Given', text: 'Tuesdays are in-office anchor days.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Policy A confirms this.' },
+                  { num: 17, type: 'True/False/Not Given', text: 'Annual leave is 20 paid days.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Policy B confirms 20 days.' },
+                  { num: 18, type: 'Matching Information', text: 'Which policy mentions Level 1 showers?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Policy F lists showers.' },
+                  { num: 19, type: 'Matching Information', text: 'Which policy covers laptop locking?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Policy D covers IT Security.' },
+                  { num: 20, type: 'Note Completion', text: 'Laptops lock after ______ minutes.', inputType: 'text', answer: 'five', exp: 'Policy D says five minutes.' },
+                  { num: 21, type: 'Note Completion', text: 'Annual training stipend is $______.', inputType: 'text', answer: '800', exp: 'Policy E says $800.' },
+                  { num: 22, type: 'Note Completion', text: 'Expenses are repaid within ______ business days.', inputType: 'text', answer: '14', exp: 'Policy C says 14 days.' },
+                  { num: 23, type: 'Multiple Choice', text: 'Bike check discount?', options: ['A. 20%', 'B. 30%', 'C. 50%', 'D. 75%'], answer: 'C', exp: 'Policy F says 50%.' },
+                  { num: 24, type: 'True/False/Not Given', text: 'Managers approve training courses.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Policy E states line-manager approved.' },
+                  { num: 25, type: 'Multiple Choice', text: 'Notice for 5-day leave?', options: ['A. 3 days', 'B. 1 week', 'C. 2 weeks', 'D. 1 month'], answer: 'C', exp: 'Policy B requires two weeks.' },
+                  { num: 26, type: 'Multiple Choice', text: 'Shower location?', options: ['A. Basement', 'B. Level 1', 'C. Level 2', 'D. Rooftop'], answer: 'B', exp: 'Policy F says Level 1.' },
+                  { num: 27, type: 'True/False/Not Given', text: 'Part-time staff get double stipends.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Not stated.' }
+                ]
+              },
+              {
+                title: 'Section 3: Community Repair Cafés',
+                meta: 'General Training · Longer Text · Paragraphs A–F · Questions 28–40',
+                paragraphs: [
+                  { label: 'A', text: 'Repair cafés are free monthly gatherings in community halls or libraries linking residents with volunteer fixers. People bring small household objects that have stopped working, from lamps to torn clothing, and volunteers help them decide whether a repair is possible. The events are not commercial repair shops: their purpose is to share skills and keep useful items in service. Organisers usually ask visitors to book a time because tools and specialist volunteers are limited.' },
+                  { label: 'B', text: 'Launched in Amsterdam in 2009 by journalist Martine Postma to cut unnecessary household waste. The first meetings were organised around the idea that many discarded objects could be repaired if people had access to practical help. The model was easy for community groups to adapt, and similar gatherings later appeared in other countries. Local cafés differ in size and schedule, but they share the aim of making repair visible and approachable.' },
+                  { label: 'C', text: 'Visitors sit beside volunteers to learn basic repair skills firsthand. Rather than leaving an item at a counter, a visitor watches each step and is invited to take part when it is safe to do so. Volunteers explain which tools are appropriate and why a component failed, helping people recognise similar problems in the future. Some repairs cannot be completed during one session, but even a diagnosis can help an owner decide whether to seek a specialist.' },
+                  { label: 'D', text: 'Extending an appliance’s life by three years cuts its lifetime carbon footprint by saving energy and rare minerals. Manufacturing a replacement requires materials, transport and energy, so delaying that purchase can avoid some of these impacts. The size of the benefit depends on the appliance and how efficiently it operates; an old, wasteful device may not always be the best one to keep. Repair cafés encourage informed choices rather than claiming that every repair is automatically environmentally beneficial.' },
+                  { label: 'E', text: 'Retirees gain a renewed sense of purpose while newcomers meet neighbors. People who have spent years maintaining household equipment can pass on knowledge that is rarely taught in formal classes. At the same time, visitors who have recently moved into an area can meet residents while working on a shared practical task. These social effects are difficult to express in a waste statistic, yet participants often describe them as a valuable reason to return.' },
+                  { label: 'F', text: 'Advocates push for right-to-repair laws so manufacturers provide accessible spare parts. They argue that owners and independent workshops need repair instructions and components at reasonable prices, particularly for products that are otherwise discarded after a minor fault. Campaigners do not expect volunteers to repair every modern device; some products require specialist equipment or safety checks. Their broader goal is to make repair a realistic option instead of restricting it to manufacturer service centres.' }
+                ],
+                questions: [
+                  { num: 28, type: 'Yes/No/Not Given', text: 'Repair cafés charge an hourly labor fee.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph A says free.' },
+                  { num: 29, type: 'Yes/No/Not Given', text: 'The movement started in Amsterdam in 2009.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph B confirms this.' },
+                  { num: 30, type: 'Yes/No/Not Given', text: 'Visitors drop items off and leave.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph C says they sit and learn.' },
+                  { num: 31, type: 'Yes/No/Not Given', text: 'Keeping appliances longer lowers carbon footprint.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph D confirms this.' },
+                  { num: 32, type: 'Yes/No/Not Given', text: 'Most countries banned glued electronics.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Not stated.' },
+                  { num: 33, type: 'Matching Information', text: 'Which paragraph mentions benefits for retirees?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E discusses retirees.' },
+                  { num: 34, type: 'Matching Information', text: 'Which paragraph mentions right-to-repair laws?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Paragraph F mentions the laws.' },
+                  { num: 35, type: 'Summary Completion', text: 'Founded by Martine ______.', inputType: 'text', answer: 'Postma', exp: 'Paragraph B names Postma.' },
+                  { num: 36, type: 'Summary Completion', text: 'Campaigning for right-to-______ laws.', inputType: 'text', answer: 'repair', exp: 'Paragraph F says repair.' },
+                  { num: 37, type: 'Summary Completion', text: 'New devices use rare ______.', inputType: 'text', answer: 'minerals', exp: 'Paragraph D says minerals.' },
+                  { num: 38, type: 'Multiple Choice', text: 'Typical venue?', options: ['A. Malls', 'B. Community halls/libraries', 'C. Factories', 'D. Airports'], answer: 'B', exp: 'Paragraph A states this.' },
+                  { num: 39, type: 'Multiple Choice', text: 'How do visitors participate?', options: ['A. Learn alongside volunteers', 'B. Buy new goods', 'C. Ship overseas', 'D. Get vouchers'], answer: 'A', exp: 'Paragraph C confirms this.' },
+                  { num: 40, type: 'Multiple Choice', text: 'Goal of right-to-repair laws?', options: ['A. Raise prices', 'B. Accessible spare parts', 'C. Close libraries', 'D. Ban bikes'], answer: 'B', exp: 'Paragraph F confirms this.' }
+                ]
+              }
+            ]
+          }
+        ],
+        listening: [
+          {
+            id: 'gen-l1',
+            title: 'General Listening: Relocation & Workplace Induction',
+            transcript: 'Section 1: Agent: Your new apartment lease starts October 1. Monthly rent is $950, and utility bills are separate. Section 2: HR Manager: Staff parking passes are issued at Desk 2 on the ground floor.',
+            questions: [
+              { num: 1, text: 'What is the monthly rent (in dollars)?', answer: '950', exp: 'Section 1 states $950.' },
+              { num: 2, text: 'Which desk issues staff parking passes?', answer: '2', exp: 'Section 2 says Desk 2.' }
+            ]
+          }
+        ],
+        writing: [
+          {
+            id: 'gen-w1',
+            label: 'Task 1 (Letter)',
+            target: 150,
+            prompt: 'Write a semi-formal letter to your landlord reporting a broken heating unit in your apartment and requesting urgent repair.',
+            model: 'Dear Mr. Taylor, I am writing to report that the heating unit in Apartment 4B stopped working yesterday evening. Given the cold weather, I would greatly appreciate it if a technician could inspect and repair it as soon as possible.'
+          },
+          {
+            id: 'gen-w2',
+            label: 'Task 2 (Essay)',
+            target: 250,
+            prompt: 'Many people now work remotely from home several days a week. Do the advantages outweigh the disadvantages?',
+            model: 'Remote work saves commuting time and increases schedule flexibility, though it can reduce spontaneous teamwork. Overall, with clear communication norms, the benefits outweigh the drawbacks for most employees.'
+          }
+        ],
+        speaking: {
+          prompt: 'Part 2 Cue Card: Describe a helpful neighbor or coworker you know well. Explain how you met them, what they do to help others, and why you appreciate them.'
+        }
+      }
+    };
+
+    function listeningItems(rows) {
+      return rows.map((row, index) => ({
+        num: index + 1,
+        text: row[0],
+        answer: row[1],
+        exp: row[2]
+      }));
+    }
+
+    DATA_BANK.academic.listening = [
+      {
+        id: 'acad-l1',
+        title: 'Academic Listening Paper 1: Coastal Research and City Design',
+        transcript: `Section 1 — Field station booking. Receptionist: North Shore Marine Field Station, good morning. Caller: Hello, I would like to reserve a cabin for a research visit. Receptionist: Certainly. What dates are you considering? Caller: Three nights from the fourteenth of June. Receptionist: Cabin 7 is available. It costs eighty-five pounds per night, and we take a forty-pound key deposit, returned when you check out. Caller: That is fine. When is the safety briefing? Receptionist: At nine o'clock on the first morning in the laboratory. Please bring closed shoes and collect your visitor badge from reception before then. Caller: I will. Is breakfast included? Receptionist: No, but the small cafe opens at seven thirty.\n\nSection 2 — Harbour visitor information. Guide: Welcome to the harbour centre. Our electric shuttle boats leave every twenty minutes from Pier B. The last departure is at half past four, so please be back at the landing stage ten minutes beforehand. Life vests are compulsory on the lower deck, and staff can lend you binoculars at no charge. The blue route takes forty minutes and passes the old lighthouse; the green route is shorter and stays inside the sheltered bay. The visitor centre closes at six, although the gift shop shuts at half past five. If the wind becomes strong, all boat trips are suspended and tickets can be exchanged at the information desk.\n\nSection 3 — Student research meeting. Tutor: How is the seagrass project going? Student 1: We have survey data from twelve sites, but we need to narrow the question. Student 2: I suggest comparing carbon burial rates. Some healthy meadows can bury carbon up to thirty-five times faster than tropical rainforests. Tutor: Good, but distinguish that rate from total storage. Which variable will you control? Student 1: Salinity. We will group the sites by the salinity readings taken in April. Student 2: Malik has agreed to check the calculations, and I will prepare the maps. Tutor: Please submit the first draft by the eighteenth of May. The final presentation is on the twenty-sixth, not the twenty-fifth as shown on the old notice.\n\nSection 4 — Lecture on flood-resilient streets. Lecturer: A sponge-city street is designed to slow and store rainfall rather than sending it immediately into a drain. Permeable pavement lets water pass through joints into a gravel reservoir below the surface. In a monitored district, this design reduced peak surface flow by sixty per cent during ordinary storms. The first demonstration block opened in 2018. It is not maintenance-free: crews remove sediment from the joints every spring, and inspectors check the underground reservoir after unusually heavy rain. Trees add shade, but their roots need a separate soil channel so that they do not damage the pavement. The system is most effective when several blocks connect to a planted rain garden.`,
+        questions: listeningItems([
+          ['How many nights is the cabin reserved for?', 'three', 'The caller requests three nights.'],
+          ['Which cabin is available?', '7', 'The receptionist offers Cabin 7.'],
+          ['What is the nightly price in pounds?', '85', 'The stated rate is eighty-five pounds per night.'],
+          ['How much is the refundable key deposit?', '40', 'A forty-pound key deposit is returned at check-out.'],
+          ['At what time is the safety briefing?', '9:00', 'The briefing starts at nine o’clock.'],
+          ['How often do the shuttle boats leave?', '20 minutes', 'Boats leave every twenty minutes.'],
+          ['From which pier do the boats depart?', 'B', 'The guide identifies Pier B.'],
+          ['What time is the last departure?', '4:30', 'The last departure is at half past four.'],
+          ['Which safety item is compulsory on the lower deck?', 'life vest', 'Life vests are compulsory there.'],
+          ['What can visitors borrow without charge?', 'binoculars', 'The centre lends binoculars free of charge.'],
+          ['How many survey sites are in the student data?', '12', 'The students have data from twelve sites.'],
+          ['What rate will the students compare?', 'carbon burial', 'They decide to compare carbon burial rates.'],
+          ['How many times faster can healthy meadows bury carbon?', '35', 'The tutor cites a rate up to thirty-five times faster.'],
+          ['Which variable will the students control?', 'salinity', 'They will group sites using salinity readings.'],
+          ['By what date is the first draft due?', '18 May', 'The tutor gives the eighteenth of May deadline.'],
+          ['What material lies beneath the permeable pavement?', 'gravel', 'Water passes into an underground gravel reservoir.'],
+          ['By what percentage did peak surface flow fall?', '60%', 'The monitored district recorded a sixty per cent reduction.'],
+          ['In what year did the demonstration block open?', '2018', 'The first demonstration block opened in 2018.'],
+          ['When do crews clear sediment from pavement joints?', 'every spring', 'The lecture says crews do this every spring.'],
+          ['What planted feature can connected streets drain into?', 'rain garden', 'Several blocks connect to a planted rain garden.']
+        ])
+      },
+      {
+        id: 'acad-l2',
+        title: 'Academic Listening Paper 2: Archaeology and Materials Science',
+        transcript: `Section 1 — Field school registration. Coordinator: Welcome to the Calder Valley Archaeology Field School. Your registration number is AV 284. The tool deposit is forty pounds and is fully refunded when the trowel and brush are returned on the final Friday. The bus leaves the museum at seven fifteen each morning; please arrive ten minutes early. Lunch is not provided on site, but drinking water is available. Student: Do we need our own gloves? Coordinator: Yes, bring leather work gloves. We supply safety glasses. Your first group meets in the museum courtyard, not at the excavation gate.\n\nSection 2 — Site orientation. Site lead: The excavation has four trenches. Trench 3 is closed to general visitors because its limestone edge is unstable; only certified surveyors may enter it. The public route begins beside the old mill and follows the marked gravel path. Do not cross the orange rope, even for photographs. The finds tent is open from ten until three. If you discover an object, leave it where it is and call the recording team using extension 214. The site has no mobile signal, but the radio point beside the water tank works throughout the day.\n\nSection 3 — Student seminar. Tutor: Your dating report compares charcoal samples with pottery shards. Which should provide the primary dates? Student: The charcoal, because it came from a sealed hearth layer. Tutor: Correct. Surface pottery can be moved by later activity. Use the laboratory's calibration curve, and state the uncertainty range rather than giving a single exact year. Your group has six samples, not eight; two were contaminated and removed from the set. Priya will prepare the diagram, while Daniel checks the references. Submit the revised report to the course portal by 3 June.\n\nSection 4 — Lecture on ancient bronze. Lecturer: Bronze is an alloy of copper and tin. For the blades discussed today, the experimental mixture used one part tin to nine parts copper. Increasing the tin fraction can make an edge harder, but too much makes the metal brittle. Smiths heated the metals in a charcoal-fired furnace and poured the liquid alloy into a clay mould. Repeated hammering after cooling improved the blade's shape. The workshop's analysis found trace arsenic in one sample, but this was an impurity rather than a deliberate ingredient. The discovery illustrates why composition and manufacturing evidence must be considered together.`,
+        questions: listeningItems([
+          ['What is the student registration number?', 'AV 284', 'The coordinator gives registration number AV 284.'],
+          ['How much is the refundable tool deposit?', '40 pounds', 'The tool deposit is forty pounds.'],
+          ['On which day are tools returned?', 'Friday', 'They are returned on the final Friday.'],
+          ['At what time does the bus leave?', '7:15', 'The bus departs at seven fifteen.'],
+          ['What kind of gloves should students bring?', 'leather', 'The coordinator asks students to bring leather work gloves.'],
+          ['Which trench is closed to general visitors?', '3', 'Trench 3 is restricted.'],
+          ['What marks the public walking route?', 'gravel path', 'The route follows the marked gravel path.'],
+          ['Which extension should be called for a discovery?', '214', 'The recording team is reached at extension 214.'],
+          ['Where is the working radio point?', 'beside the water tank', 'The radio point is beside the water tank.'],
+          ['What time does the finds tent close?', '3', 'It closes at three o’clock.'],
+          ['Which sample type should provide the primary dates?', 'charcoal', 'The tutor confirms that charcoal is primary.'],
+          ['How many samples remain in the student group?', 'six', 'The group has six samples after two were removed.'],
+          ['Why were two samples removed?', 'contaminated', 'The tutor says they were contaminated.'],
+          ['By what date is the revised report due?', '3 June', 'The deadline is 3 June.'],
+          ['Who will prepare the diagram?', 'Priya', 'Priya takes responsibility for the diagram.'],
+          ['Which two metals make up bronze?', 'copper and tin', 'The lecture defines bronze as copper and tin.'],
+          ['What is the tin-to-copper ratio in the blade experiment?', '1 to 9', 'The experimental mixture has one part tin to nine parts copper.'],
+          ['What happens if the tin fraction becomes too high?', 'the metal becomes brittle', 'Excess tin makes the alloy brittle.'],
+          ['What kind of mould received the liquid alloy?', 'clay', 'The lecturer says it was poured into a clay mould.'],
+          ['Was arsenic a deliberate ingredient in the analysed sample?', 'no', 'The trace arsenic was an impurity, not a deliberate ingredient.']
+        ])
+      }
+    ];
+
+    DATA_BANK.general.listening = [
+      {
+        id: 'gen-l1',
+        title: 'General Training Listening Paper 1: Moving Home and Workplace Induction',
+        transcript: `Section 1 — Rental enquiry. Agent: Maple Street Lettings, how can I help? Caller: I am moving to Brookdale for a new job and need a one-bedroom flat. Agent: We have a furnished flat at 18 Cedar Lane. The lease begins on the first of October and the rent is nine hundred and fifty dollars a month. Electricity and water are billed separately. Caller: Is there a deposit? Agent: A security deposit of six hundred dollars, plus a one-time cleaning fee of eighty dollars. The flat is on the second floor, and the nearest bus stop is called Library Square. You can collect the keys from our office between two and five on moving day. Caller: I will bring my identification and the signed inventory.\n\nSection 2 — Workplace induction. HR manager: Welcome to Northstar Design. Your staff parking pass is issued at Desk 2 on the ground floor. The building opens at eight, although the reception desk is staffed from half past eight. New employees attend fire training in Room 14 on Wednesday at ten. The staff kitchen is on Level 3, and lockers are available beside the changing room. Please use the east entrance while the main doors are being repaired. The company shuttle leaves for the station at quarter past five and quarter to six. If you cycle to work, secure racks are behind the east entrance.\n\nSection 3 — Community course discussion. Adviser: You asked about evening courses. The digital photography class meets on Tuesdays for six weeks, beginning 12 September. It is held in Studio 5 at the arts centre. The fee is one hundred and twenty dollars, and cameras can be borrowed for a twenty-dollar deposit. Student: I work until six. Adviser: The class begins at six thirty, so that should be manageable. Please bring a memory card, but the tutor provides tripods. The final session includes a small exhibition for family and friends. Registration closes on 4 September, and the first meeting covers camera settings rather than photo editing.\n\nSection 4 — Community garden briefing. Organiser: The Riverside Community Garden has forty plots. Members pay thirty dollars for the year, which includes shared compost but not seeds. The water tanks are beside the tool shed. A volunteer rota operates on Saturday mornings from nine until eleven. Gardeners should label their own tools and keep the main path clear for wheelbarrows. This season we are growing beans, chard and tomatoes; the northern beds are reserved for herbs. A rainwater collection workshop will take place in the library hall on 22 April. Please return the plot application to the community office, not the library.`,
+        questions: listeningItems([
+          ['What size of flat is the caller looking for?', 'one-bedroom', 'The caller asks for a one-bedroom flat.'],
+          ['What is the flat number on Cedar Lane?', '18', 'The agent gives the address as 18 Cedar Lane.'],
+          ['When does the lease begin?', '1 October', 'The lease starts on the first of October.'],
+          ['How much is the monthly rent?', '950 dollars', 'The rent is nine hundred and fifty dollars monthly.'],
+          ['What is the one-time cleaning fee?', '80 dollars', 'The cleaning fee is eighty dollars.'],
+          ['On which floor is the flat?', 'second', 'The flat is on the second floor.'],
+          ['At which desk is a parking pass issued?', 'Desk 2', 'HR directs staff to Desk 2.'],
+          ['In which room is fire training held?', 'Room 14', 'The training is in Room 14.'],
+          ['On which level is the staff kitchen?', 'Level 3', 'The kitchen is on Level 3.'],
+          ['At what time does the first station shuttle leave?', '5:15', 'The first shuttle departs at quarter past five.'],
+          ['On which day does the photography class meet?', 'Tuesday', 'The class meets on Tuesdays.'],
+          ['How many weeks does the course last?', 'six', 'The course runs for six weeks.'],
+          ['In which studio is the class held?', 'Studio 5', 'The class is in Studio 5.'],
+          ['How much is the course fee?', '120 dollars', 'The fee is one hundred and twenty dollars.'],
+          ['What must students bring to class?', 'memory card', 'Students should bring a memory card.'],
+          ['How many plots are in the community garden?', '40', 'The garden has forty plots.'],
+          ['How much is the annual membership?', '30 dollars', 'The yearly fee is thirty dollars.'],
+          ['Where are the water tanks?', 'beside the tool shed', 'The tanks are beside the tool shed.'],
+          ['When does the volunteer rota take place?', 'Saturday mornings', 'The rota runs on Saturday mornings.'],
+          ['Where should the plot application be returned?', 'community office', 'The organiser says to return it to the community office.']
+        ])
+      }
+    ];
+
+    DATA_BANK.academic.writing[0].model = `The information compares the proportion of electricity generated from renewable sources in 2015 and 2025, while also identifying changes in the contribution of individual sources. Overall, renewables became substantially more important over the period: their share rose from 22% to 48%, an increase of 26 percentage points. Solar power experienced the fastest growth, whereas coal generation declined.\n\nIn 2015, renewable sources accounted for just over one fifth of total electricity production. This left conventional fuels, including coal, responsible for the clear majority of supply. Over the following decade, the renewable proportion more than doubled. By 2025 it represented almost half of all electricity, showing a marked change in the generation mix.\n\nThe growth was not evenly distributed among renewable technologies. Solar was the fastest-growing source, indicating that its contribution expanded more quickly than that of the other categories shown. At the same time, coal moved in the opposite direction and declined. These contrasting trends suggest that the increase in clean generation coincided with a reduced reliance on coal. The figures provided do not specify exact values for each individual source, so no precise ranking beyond the stated solar growth can be made. Nevertheless, the overall pattern is clear: electricity generation shifted decisively towards renewables between 2015 and 2025.`;
+    DATA_BANK.academic.writing[1].model = `Whether universities should concentrate on practical employment skills or theoretical research is widely debated. Although graduates need abilities that transfer directly to the workplace, I disagree that universities should give practical training priority at the expense of research. The strongest institutions connect the two.\n\nPractical learning has clear value. Employers often expect graduates to communicate, analyse information and use specialist tools from their first day. Placements, laboratories and industry projects allow students to practise these skills in realistic settings. Such experience can make the transition from education to employment smoother, particularly in fields where procedures and technology change rapidly. A course that ignores professional practice may leave capable students uncertain about how to apply what they have learned.\n\nHowever, theoretical research is not an optional luxury. It explains why established methods work, tests their limits and creates knowledge from which new industries may emerge. Many practical solutions began as ideas with no immediate commercial application. If universities focused only on current vacancies, they could train students for existing jobs while neglecting the discoveries needed for future work. Research also teaches learners to question evidence, design investigations and reason independently—abilities that are useful in every profession.\n\nThe apparent choice between these aims is therefore misleading. Universities should build practical projects on a rigorous academic foundation. For example, students can study the principles behind a technology and then apply them in a supervised placement or design brief. Employers can contribute current problems, while researchers ensure that solutions are tested rather than merely adopted.\n\nIn conclusion, employability deserves serious attention, but it should complement rather than displace theoretical research. A balanced education prepares graduates to perform well today and to adapt when the nature of work changes.`;
+    DATA_BANK.general.writing[0].model = `Dear Mr Taylor,\n\nI am writing to let you know that the heating unit in my apartment, 4B at 18 Cedar Lane, stopped working yesterday evening. I checked the thermostat and the circuit breaker, but neither action restored the heat. The display is blank, and the radiators remain cold throughout the flat.\n\nAs the temperature has fallen considerably this week, I would be grateful if you could arrange an inspection and repair as soon as possible. I am generally at home before 8:30 a.m. and after 5:30 p.m. on weekdays. If a technician needs access during the day, please let me know in advance and I can ask a neighbour to meet them. I have placed a towel beneath the unit because a small amount of water appeared near the pipe; I have not attempted to open the casing.\n\nCould you please confirm when the repair can be carried out and whether I should contact the building maintenance office directly? I have attached a photograph of the unit and can provide any further details required. Thank you for your prompt attention to this problem.\n\nYours sincerely,\nAlex Morgan`;
+    DATA_BANK.general.writing[1].model = `Remote work has become a regular arrangement for many employees, and opinions differ about whether its advantages outweigh its disadvantages. In my view, working from home offers greater benefits overall, provided that employers make deliberate efforts to maintain communication and team relationships.\n\nThe clearest advantage is the time and money saved by avoiding a daily commute. Employees can use this time for work, family responsibilities or rest, while fewer journeys can reduce congestion and transport emissions. Home working also gives people more control over their environment. For tasks requiring concentration, the ability to organise a quiet workspace may improve productivity. In addition, companies can recruit from a wider geographical area, which benefits applicants who live far from major offices or have mobility constraints.\n\nNevertheless, remote work can create genuine difficulties. Informal conversations happen less often, so new colleagues may take longer to build relationships and obtain quick advice. Some employees also find it difficult to separate work from personal life, particularly when they lack a dedicated workspace. These problems can result in isolation or longer working hours if expectations are unclear.\n\nSuch disadvantages are manageable rather than inevitable. Teams can agree on core hours, schedule purposeful face-to-face meetings and document decisions so that remote employees are not excluded. Managers should assess results instead of rewarding online availability, and workers should be encouraged to take breaks and finish at a consistent time. A hybrid schedule can preserve collaboration while retaining the focus and flexibility of home working.\n\nIn conclusion, remote work brings risks to communication and work-life boundaries, but sensible policies can reduce them. Because the gains in flexibility, commuting time and access to employment are substantial, I believe its advantages outweigh its disadvantages for most workers.`;
+
+    DATA_BANK.academic.speaking = {
+      parts: [
+        { title: 'Part 1 — Introduction and interview', questions: ['What subject or kind of work are you involved in?', 'How often do you use technology to study or work?', 'Do you prefer working alone or with other people? Why?', 'What skill would you like to learn in the future?'] },
+        { title: 'Part 2 — Individual long turn', questions: ['Describe a scientific discovery or piece of technology that changed how people study or work. Say what it is, when you first learned about it, how people use it, and explain why it has had an important effect.'] },
+        { title: 'Part 3 — Discussion', questions: ['How should governments decide which scientific research to fund?', 'Do technological inventions always improve people’s quality of life?', 'Should universities cooperate more closely with private companies?', 'How might artificial intelligence change professional work over the next twenty years?'] }
+      ]
+    };
+    DATA_BANK.general.speaking = {
+      parts: [
+        { title: 'Part 1 — Introduction and interview', questions: ['Do you live in a house or an apartment?', 'What do you like about the neighbourhood where you live?', 'How often do you speak with your neighbours?', 'What kinds of public transport are available near your home?'] },
+        { title: 'Part 2 — Individual long turn', questions: ['Describe a helpful neighbour or co-worker you know well. Say how you met, what this person did to help, and explain why you appreciate them.'] },
+        { title: 'Part 3 — Discussion', questions: ['Why is cooperation important in a community?', 'How can cities encourage people to know their neighbours?', 'Should employers provide support when staff face personal difficulties?', 'Do people help one another more in small towns than in large cities?'] }
+      ]
+    };
+
+    /* Isolated Track State */
+    const emptyTrackState = () => ({ history: [], mistakeDNA: {}, progress: {}, dailyGoal: { date: '', done: {} } });
+    let appState = loadAppState();
+    let activeTrack = 'academic';
+    let rPaperIdx = 0, rPassageIdx = 0, rAnswers = {}, rFlags = {}, rHighlights = {}, rNotes = {}, rSubmitted = false, rResult = null, rTime = 3600, rInterval = null;
+    let lPaperIdx = 0;
+    let wTaskIdx = 0;
+    let sInterval = null, sTime = 60;
+    let lockedInterval = null, lockedTime = 3600, anxietyMode = false, audioCtx = null;
+    let localAudioUrl = null;
+
+    function showAppNotice(message) {
+      const notice = document.getElementById('app-notice');
+      notice.textContent = message;
+      notice.classList.add('visible');
+    }
+
+    function loadAppState() {
+      const fallback = { academic: emptyTrackState(), general: emptyTrackState() };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!saved || typeof saved !== 'object') return fallback;
+        ['academic', 'general'].forEach(track => {
+          const item = saved[track];
+          if (!item || typeof item !== 'object') return;
+          fallback[track] = {
+            history: Array.isArray(item.history) ? item.history : [],
+            mistakeDNA: item.mistakeDNA && typeof item.mistakeDNA === 'object' ? item.mistakeDNA : {},
+            progress: item.progress && typeof item.progress === 'object' ? item.progress : {},
+            dailyGoal: item.dailyGoal && typeof item.dailyGoal === 'object' ? item.dailyGoal : { date: '', done: {} }
+          };
+        });
+        return fallback;
+      } catch (error) {
+        setTimeout(() => showAppNotice('Saved progress could not be read. A fresh, separate profile has been opened for each track.'), 0);
+        return fallback;
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (error) {
+        showAppNotice('Progress could not be saved in this browser. Check storage permissions or available space.');
+      }
+    }
+
+    function localDateKey() {
+      const date = new Date();
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
+
+    function recordDailyStudy(module) {
+      const trackState = appState[activeTrack];
+      if (!trackState.dailyGoal || typeof trackState.dailyGoal !== 'object') {
+        trackState.dailyGoal = { date: '', done: {} };
+      }
+      if (trackState.dailyGoal.date !== localDateKey()) {
+        trackState.dailyGoal = { date: localDateKey(), done: {} };
+      }
+      trackState.dailyGoal.done = trackState.dailyGoal.done || {};
+      trackState.dailyGoal.done[module] = true;
+    }
+
+    function persistCurrentTrackProgress() {
+      const trackState = appState[activeTrack];
+      trackState.progress.reading = {
+        paperIdx: rPaperIdx,
+        passageIdx: rPassageIdx,
+        answers: rAnswers,
+        flags: rFlags,
+        highlights: rHighlights,
+        notes: rNotes,
+        submitted: rSubmitted,
+        result: rResult,
+        time: rTime
+      };
+      trackState.progress.listening = trackState.progress.listening || {};
+      trackState.progress.listening.paperIdx = lPaperIdx;
+      trackState.progress.listening.answersByPaper = trackState.progress.listening.answersByPaper || {};
+      trackState.progress.listening.answersByPaper[lPaperIdx] =
+        Array.from(document.querySelectorAll('#listening-questions input')).map(input => input.value);
+      trackState.progress.writingDrafts = trackState.progress.writingDrafts || {};
+      trackState.progress.writingDrafts[wTaskIdx] = document.getElementById('writing-input').value;
+      trackState.progress.writingTaskIdx = wTaskIdx;
+      trackState.progress.speaking = document.getElementById('speaking-input').value;
+      trackState.progress.pronunciation = document.getElementById('pronunciation-rating').value;
+      saveAppState();
+    }
+
+    function restoreTrackProgress(restoreReading) {
+      const progress = appState[activeTrack].progress || {};
+      if (restoreReading !== false) {
+        const reading = progress.reading || {};
+        rPaperIdx = Math.min(Math.max(Number(reading.paperIdx) || 0, 0), DATA_BANK[activeTrack].reading.length - 1);
+        rPassageIdx = Number(reading.passageIdx) || 0;
+        rAnswers = reading.answers && typeof reading.answers === 'object' ? reading.answers : {};
+        rFlags = reading.flags && typeof reading.flags === 'object' ? reading.flags : {};
+        rHighlights = reading.highlights && typeof reading.highlights === 'object' ? reading.highlights : {};
+        rNotes = reading.notes && typeof reading.notes === 'object' ? reading.notes : {};
+        rSubmitted = !!reading.submitted;
+        rResult = reading.result || null;
+        rTime = Number.isFinite(reading.time) ? Math.max(0, Math.min(3600, reading.time)) : 3600;
+        if (rPassageIdx >= getReadingPaper().passages.length) rPassageIdx = 0;
+      } else {
+        rPaperIdx = 0; rPassageIdx = 0; rAnswers = {}; rFlags = {}; rHighlights = {}; rNotes = {};
+        rSubmitted = false; rResult = null; rTime = 3600;
+        progress.reading = {};
+      }
+      const listening = progress.listening || {};
+      lPaperIdx = Math.min(Math.max(Number(listening.paperIdx) || 0, 0), DATA_BANK[activeTrack].listening.length - 1);
+      wTaskIdx = Math.min(Math.max(Number(progress.writingTaskIdx) || 0, 0), DATA_BANK[activeTrack].writing.length - 1);
+    }
+
+    function stopAllActiveMediaAndTimers() {
+      stopReadingTimer();
+      stopSpeakingTimer();
+      sTime = 60;
+      document.getElementById('speaking-timer').textContent = '01:00';
+      if (lockedInterval) { clearInterval(lockedInterval); lockedInterval = null; }
+      stopListeningAudio();
+      clearListeningAudio();
+      document.getElementById('real-exam-modal').classList.remove('visible');
+      document.getElementById('locked-modal-timer').classList.remove('danger');
+      document.getElementById('locked-modal-timer').classList.remove('anxiety-pulse');
+      document.getElementById('locked-warning').style.display = 'none';
+      document.getElementById('close-exam-btn').disabled = false;
+      anxietyMode = false;
+      document.getElementById('anxiety-toggle-btn').textContent = 'Anxiety Simulator: OFF';
+    }
+
+    function switchTrack(track) {
+      if (track !== 'academic' && track !== 'general') return;
+      if (track === activeTrack) return;
+      persistCurrentTrackProgress();
+      stopAllActiveMediaAndTimers();
+      activeTrack = track;
+      document.body.setAttribute('data-track', track);
+      document.querySelectorAll('.track-btn').forEach(button => button.classList.toggle('active', button.dataset.trackChoice === track));
+
+      const isAcad = track === 'academic';
+      document.getElementById('track-banner').textContent = isAcad
+        ? 'Active Track: IELTS Academic — Separate Papers, Band Conversion & Saved Progress'
+        : 'Active Track: IELTS General Training — Separate Papers, Band Conversion & Saved Progress';
+      document.getElementById('hero-title').textContent = isAcad
+        ? 'IELTS Academic Full Exam Simulator'
+        : 'IELTS General Training Full Exam Simulator';
+      document.getElementById('hero-desc').textContent = isAcad
+        ? 'Complete Academic Reading, Listening, Writing, and Speaking practice with separate band conversion, examiner diagnostics, and track-specific progress.'
+        : 'Complete General Training Reading, Listening, Writing, and Speaking practice with separate band conversion, examiner diagnostics, and track-specific progress.';
+      restoreTrackProgress(false);
+      renderReadingState();
+      initListening();
+      initWriting();
+      document.getElementById('writing-input').value = (appState[activeTrack].progress.writingDrafts || {})[wTaskIdx] || '';
+      updateWritingWordCount();
+      document.getElementById('speaking-input').value = appState[activeTrack].progress.speaking || '';
+      document.getElementById('pronunciation-rating').value = appState[activeTrack].progress.pronunciation || '6';
+      initSpeaking();
+      renderDashboardStats();
+      renderHistory();
+      renderReadingConversionTable();
+      saveAppState();
+    }
+
+    /* READING */
+    function initReadingSelect() {
+      const sel = document.getElementById('reading-paper-select');
+      sel.innerHTML = DATA_BANK[activeTrack].reading.map((p, i) => `<option value="${i}">${p.title}</option>`).join('');
+      sel.value = rPaperIdx;
+    }
+    function changeReadingPaper(idx) { rPaperIdx = parseInt(idx, 10) || 0; resetReading(); }
+    function getReadingPaper() { return DATA_BANK[activeTrack].reading[rPaperIdx] || DATA_BANK[activeTrack].reading[0]; }
+
+    function resetReading() {
+      stopReadingTimer();
+      rTime = 3600; rAnswers = {}; rFlags = {}; rHighlights = {}; rSubmitted = false; rResult = null; rPassageIdx = 0;
+      rNotes = {};
+      document.getElementById('reading-warning').classList.remove('visible');
+      document.getElementById('reading-timer').classList.remove('danger');
+      document.getElementById('reading-report').classList.remove('visible');
+      initReadingSelect();
+      document.getElementById('reading-timer-btn').textContent = 'Start Timer';
+      updateReadingTimerUI();
+      renderReadingTabs();
+      renderReadingPassage();
+      renderReadingQuestions();
+      renderReadingNotes();
+      renderReadingPalette();
+      persistCurrentTrackProgress();
+    }
+
+    function renderReadingState() {
+      initReadingSelect();
+      document.getElementById('reading-paper-select').value = String(rPaperIdx);
+      updateReadingTimerUI();
+      document.getElementById('reading-warning').classList.toggle('visible', rTime <= 300 && rTime > 0 && !rSubmitted);
+      document.getElementById('reading-timer').classList.toggle('danger', rTime <= 300 && rTime > 0 && !rSubmitted);
+      document.getElementById('reading-report').classList.toggle('visible', !!rResult);
+      document.getElementById('reading-timer-btn').textContent = rSubmitted ? 'Submitted' : 'Start Timer';
+      renderReadingTabs();
+      renderReadingPassage();
+      renderReadingQuestions();
+      renderReadingNotes();
+      renderReadingPalette();
+      if (rResult) renderReadingResult(rResult);
+    }
+
+    function renderReadingTabs() {
+      const p = getReadingPaper();
+      document.getElementById('reading-tabs').innerHTML = p.passages.map((ps, i) =>
+        `<button type="button" class="tab-btn ${i === rPassageIdx ? 'active' : ''}" onclick="switchReadingPassage(${i})">${ps.title.split(':')[0]}</button>`
+      ).join('');
+    }
+    function savePassageHL() {
+      const box = document.getElementById('reading-passage-box');
+      const key = `${getReadingPaper().id}-p${rPassageIdx}`;
+      if (box && box.innerHTML.includes('user-hl')) rHighlights[key] = box.innerHTML;
+      else delete rHighlights[key];
+      persistCurrentTrackProgress();
+    }
+    function switchReadingPassage(i) {
+      savePassageHL();
+      rPassageIdx = i;
+      renderReadingTabs();
+      renderReadingPassage();
+      renderReadingQuestions();
+      renderReadingNotes();
+      persistCurrentTrackProgress();
+    }
+    function renderReadingPassage() {
+      const paper = getReadingPaper();
+      const ps = paper.passages[rPassageIdx];
+      const key = `${paper.id}-p${rPassageIdx}`;
+      const box = document.getElementById('reading-passage-box');
+      if (rHighlights[key]) { box.innerHTML = rHighlights[key]; return; }
+      box.innerHTML = `<h3>${ps.title}</h3><div class="passage-meta">${ps.meta}</div>` +
+        ps.paragraphs.map(pa => `<div class="para-row"><div class="para-label">${pa.label}</div><div>${pa.text}</div></div>`).join('');
+    }
+    function clearReadingHighlights() {
+      delete rHighlights[`${getReadingPaper().id}-p${rPassageIdx}`];
+      renderReadingPassage();
+      persistCurrentTrackProgress();
+    }
+
+    function currentPassageKey() {
+      return `${getReadingPaper().id}-p${rPassageIdx}`;
+    }
+
+    function renderReadingNotes() {
+      const notes = rNotes[currentPassageKey()] || [];
+      document.getElementById('reading-notes').innerHTML = notes.map(note =>
+        `<div class="note-card"><div class="q-top"><strong>Passage note</strong><button type="button" class="btn btn-sm" aria-label="Delete passage note" onclick="removePassageNote('${escapeHTML(note.id)}')">Delete</button></div><textarea aria-label="Passage sticky note" oninput="updatePassageNote('${escapeHTML(note.id)}', this.value)">${escapeHTML(note.text)}</textarea></div>`
+      ).join('');
+    }
+
+    function addPassageNote() {
+      const key = currentPassageKey();
+      rNotes[key] = rNotes[key] || [];
+      rNotes[key].push({ id: `${Date.now()}-${Math.floor(Math.random() * 1000000)}`, text: '' });
+      renderReadingNotes();
+      persistCurrentTrackProgress();
+      const notes = document.querySelectorAll('#reading-notes textarea');
+      if (notes.length) notes[notes.length - 1].focus();
+    }
+
+    function updatePassageNote(id, text) {
+      const note = (rNotes[currentPassageKey()] || []).find(item => item.id === id);
+      if (note) note.text = text;
+      persistCurrentTrackProgress();
+    }
+
+    function removePassageNote(id) {
+      const key = currentPassageKey();
+      rNotes[key] = (rNotes[key] || []).filter(note => note.id !== id);
+      renderReadingNotes();
+      persistCurrentTrackProgress();
+    }
+
+    let splitRatio = 0.525;
+    let splitDragging = false;
+
+    function applySplitRatio() {
+      const workspace = document.getElementById('reading-split-workspace');
+      if (window.innerWidth <= 960) {
+        workspace.style.gridTemplateColumns = '';
+        return;
+      }
+      workspace.style.gridTemplateColumns = `${splitRatio}fr 8px ${1 - splitRatio}fr`;
+    }
+
+    function initReadingSplitter() {
+      const divider = document.getElementById('reading-splitter');
+      const workspace = document.getElementById('reading-split-workspace');
+      divider.addEventListener('pointerdown', event => {
+        splitDragging = true;
+        divider.setPointerCapture(event.pointerId);
+      });
+      divider.addEventListener('pointermove', event => {
+        if (!splitDragging || window.innerWidth <= 960) return;
+        const bounds = workspace.getBoundingClientRect();
+        splitRatio = Math.max(0.25, Math.min(0.75, (event.clientX - bounds.left) / bounds.width));
+        applySplitRatio();
+      });
+      divider.addEventListener('pointerup', () => { splitDragging = false; });
+      divider.addEventListener('pointercancel', () => { splitDragging = false; });
+      divider.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        splitRatio = Math.max(0.25, Math.min(0.75, splitRatio + (event.key === 'ArrowRight' ? 0.03 : -0.03)));
+        applySplitRatio();
+      });
+      window.addEventListener('resize', applySplitRatio);
+      applySplitRatio();
+    }
+
+    document.addEventListener('mouseup', () => {
+      const box = document.getElementById('reading-passage-box');
+      const sel = window.getSelection();
+      if (!box || !sel || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      if (!box.contains(range.commonAncestorContainer) || !sel.toString().trim()) return;
+      const startPara = range.startContainer.parentElement && range.startContainer.parentElement.closest('.para-row');
+      const endPara = range.endContainer.parentElement && range.endContainer.parentElement.closest('.para-row');
+      if (!startPara || startPara !== endPara) {
+        showAppNotice('Highlight text within a single labeled paragraph at a time.');
+        return;
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'user-hl';
+      mark.title = 'Click to remove';
+      mark.appendChild(range.extractContents());
+      range.insertNode(mark);
+      sel.removeAllRanges();
+      savePassageHL();
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains('user-hl')) {
+        const p = e.target.parentNode;
+        while (e.target.firstChild) p.insertBefore(e.target.firstChild, e.target);
+        p.removeChild(e.target); p.normalize();
+        savePassageHL();
+      }
+    });
+
+    function normalizeAnswer(value) {
+      return String(value || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+    }
+
+    function escapeHTML(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    const DISPLAY_PREFERENCES_KEY = 'engkitob_display_preferences';
+    const UI_TRANSLATIONS = {
+      en: {
+        trackAcademic: 'Academic (Blue)', trackGeneral: 'General Training (Green)',
+        navHome: 'Home', navReading: 'Reading', navListening: 'Listening', navWriting: 'Writing',
+        navSpeaking: 'Speaking', navHistory: 'History', languageLabel: 'Language', fontLabel: 'Font',
+        themeLabel: 'Theme', printReport: 'Print Score Report', lockedExam: 'Locked Exam Mode',
+        trendTitle: 'Band Score Trend', dailyGoal: 'Daily Study Goal', readingTitle: '1. IELTS Reading Studio',
+        addStickyNote: '+ Sticky Note', listeningTitle: '2. IELTS Listening Lab (4 Sections · 4 Accents)',
+        loadMP3: 'Load Local MP3', writingTitle: '3. IELTS Writing Examiner (Task 1 & 2)',
+        showModel: 'Show Band 9 Model Answer', checkWriting: 'Check My Writing',
+        speakingTitle: '4. IELTS Speaking Studio (Parts 1–3)', prepTimer: '1-Min Prep',
+        speakTimer: '2-Min Speak', evaluateResponse: 'Evaluate Response'
+      },
+      ru: {
+        trackAcademic: 'Академический (синий)', trackGeneral: 'Общий модуль (зелёный)',
+        navHome: 'Главная', navReading: 'Чтение', navListening: 'Аудирование', navWriting: 'Письмо',
+        navSpeaking: 'Говорение', navHistory: 'История', languageLabel: 'Язык', fontLabel: 'Шрифт',
+        themeLabel: 'Тема', printReport: 'Печать отчёта', lockedExam: 'Режим экзамена',
+        trendTitle: 'Динамика баллов', dailyGoal: 'Дневная цель', readingTitle: '1. Практика IELTS Reading',
+        addStickyNote: '+ Заметка', listeningTitle: '2. Практика IELTS Listening (4 части · 4 акцента)',
+        loadMP3: 'Загрузить аудио', writingTitle: '3. Проверка IELTS Writing (задания 1 и 2)',
+        showModel: 'Показать образец Band 9', checkWriting: 'Проверить письмо',
+        speakingTitle: '4. Практика IELTS Speaking (части 1–3)', prepTimer: 'Подготовка 1 мин',
+        speakTimer: 'Ответ 2 мин', evaluateResponse: 'Оценить ответ'
+      },
+      tj: {
+        trackAcademic: 'Академӣ (кабуд)', trackGeneral: 'Омӯзиши умумӣ (сабз)',
+        navHome: 'Асосӣ', navReading: 'Хониш', navListening: 'Шунавоӣ', navWriting: 'Навиштан',
+        navSpeaking: 'Гуфтугӯ', navHistory: 'Таърих', languageLabel: 'Забон', fontLabel: 'Ҳуруф',
+        themeLabel: 'Намуд', printReport: 'Чопи натиҷа', lockedExam: 'Ҳолати имтиҳон',
+        trendTitle: 'Тағйири холҳо', dailyGoal: 'Ҳадафи ҳаррӯза', readingTitle: '1. Машқи IELTS Reading',
+        addStickyNote: '+ Ёддошт', listeningTitle: '2. Машқи IELTS Listening (4 бахш · 4 лаҳҷа)',
+        loadMP3: 'Бор кардани аудио', writingTitle: '3. Санҷиши IELTS Writing (супоришҳои 1 ва 2)',
+        showModel: 'Намоиши намунаи Band 9', checkWriting: 'Санҷидани навишта',
+        speakingTitle: '4. Машқи IELTS Speaking (қисмҳои 1–3)', prepTimer: 'Омодагӣ 1 дақ.',
+        speakTimer: 'Ҷавоб 2 дақ.', evaluateResponse: 'Арзёбии ҷавоб'
+      },
+      uz: {
+        trackAcademic: 'Akademik (ko‘k)', trackGeneral: 'Umumiy ta’lim (yashil)',
+        navHome: 'Bosh sahifa', navReading: 'O‘qish', navListening: 'Tinglash', navWriting: 'Yozish',
+        navSpeaking: 'Gapirish', navHistory: 'Tarix', languageLabel: 'Til', fontLabel: 'Shrift',
+        themeLabel: 'Mavzu', printReport: 'Natijani chop etish', lockedExam: 'Imtihon rejimi',
+        trendTitle: 'Ballar dinamikasi', dailyGoal: 'Kunlik maqsad', readingTitle: '1. IELTS Reading mashqi',
+        addStickyNote: '+ Eslatma', listeningTitle: '2. IELTS Listening mashqi (4 bo‘lim · 4 aksent)',
+        loadMP3: 'Audio fayl yuklash', writingTitle: '3. IELTS Writing tekshiruvi (1- va 2-topshiriq)',
+        showModel: 'Band 9 namunaviy javobini ko‘rsatish', checkWriting: 'Yozuvni tekshirish',
+        speakingTitle: '4. IELTS Speaking mashqi (1–3-qismlar)', prepTimer: '1 daqiqa tayyorgarlik',
+        speakTimer: '2 daqiqa gapirish', evaluateResponse: 'Javobni baholash'
+      }
+    };
+    let displayPreferences = { language: 'en', fontSize: 'md', theme: 'standard' };
+
+    function saveDisplayPreferences() {
+      try {
+        localStorage.setItem(DISPLAY_PREFERENCES_KEY, JSON.stringify(displayPreferences));
+      } catch (error) {
+        showAppNotice('Display preferences could not be saved in this browser.');
+      }
+    }
+
+    function setUILanguage(language) {
+      if (!Object.prototype.hasOwnProperty.call(UI_TRANSLATIONS, language)) return;
+      displayPreferences.language = language;
+      const translations = UI_TRANSLATIONS[language];
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[key]) element.textContent = translations[key];
+      });
+      document.documentElement.lang = language === 'tj' ? 'tg' : language;
+      document.getElementById('ui-language').value = language;
+      saveDisplayPreferences();
+    }
+
+    function setFontSize(size) {
+      if (!['sm', 'md', 'lg', 'xl'].includes(size)) return;
+      displayPreferences.fontSize = size;
+      document.documentElement.dataset.fontSize = size;
+      document.getElementById('font-size').value = size;
+      saveDisplayPreferences();
+    }
+
+    function setTheme(theme) {
+      if (!['standard', 'dark', 'contrast'].includes(theme)) return;
+      displayPreferences.theme = theme;
+      document.body.dataset.theme = theme;
+      document.getElementById('theme-select').value = theme;
+      saveDisplayPreferences();
+    }
+
+    function loadDisplayPreferences() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DISPLAY_PREFERENCES_KEY) || '{}');
+        if (saved && typeof saved === 'object') {
+          if (Object.prototype.hasOwnProperty.call(UI_TRANSLATIONS, saved.language)) displayPreferences.language = saved.language;
+          if (['sm', 'md', 'lg', 'xl'].includes(saved.fontSize)) displayPreferences.fontSize = saved.fontSize;
+          if (['standard', 'dark', 'contrast'].includes(saved.theme)) displayPreferences.theme = saved.theme;
+        }
+      } catch (error) {
+        showAppNotice('Saved display preferences could not be read; default settings are active.');
+      }
+      setFontSize(displayPreferences.fontSize);
+      setTheme(displayPreferences.theme);
+      setUILanguage(displayPreferences.language);
+    }
+
+    function renderReadingQuestions() {
+      const ps = getReadingPaper().passages[rPassageIdx];
+      let lastType = '';
+      document.getElementById('reading-questions-box').innerHTML = ps.questions.map(q => {
+        const hdr = q.type !== lastType ? (lastType = q.type, `<div class="q-group-header"><strong>${q.type}</strong></div>`) : '';
+        const ua = rAnswers[q.num] || '';
+        const fl = !!rFlags[q.num];
+        const ok = ua && normalizeAnswer(ua) === normalizeAnswer(q.answer);
+        let cls = 'q-card';
+        if (rSubmitted) cls += ok ? ' review-correct' : ' review-wrong';
+        else if (fl) cls += ' flagged';
+
+        const inp = q.inputType === 'text'
+          ? `<input type="text" class="text-answer" value="${escapeHTML(ua)}" ${rSubmitted ? 'disabled' : ''} placeholder="Type your answer" oninput="setReadingAns(${q.num}, this.value)" />`
+          : `<div class="options-list">${q.options.map(o => {
+              const v = o.includes('. ') ? o.split('.')[0] : o;
+              return `<label class="opt-label"><input type="radio" name="rq${q.num}" value="${v}" ${ua === v ? 'checked' : ''} ${rSubmitted ? 'disabled' : ''} onchange="setReadingAns(${q.num}, '${v}')" /><span>${o}</span></label>`;
+            }).join('')}</div>`;
+
+        const fb = rSubmitted ? `<div class="q-feedback"><strong style="color:${ok ? 'var(--green)' : 'var(--red)'}">${!ua ? 'SKIPPED' : ok ? 'CORRECT' : 'WRONG'}</strong> · Yours: <strong>${escapeHTML(ua || '—')}</strong> · Key: <strong>${escapeHTML(q.answer)}</strong><br/><span style="color:var(--muted)">${escapeHTML(q.exp)}</span></div>` : '';
+        return `${hdr}<div class="${cls}" id="rq-card-${q.num}"><div class="q-top"><div><span class="q-num">${q.num}</span><span class="q-type-tag">${q.type}</span></div><button type="button" class="flag-btn ${fl ? 'active' : ''}" ${rSubmitted ? 'disabled' : ''} onclick="toggleReadingFlag(${q.num})">${fl ? 'Flagged' : 'Flag'}</button></div><div class="q-text">${q.text}</div>${inp}${fb}</div>`;
+      }).join('');
+    }
+    function setReadingAns(num, val) {
+      if (rSubmitted) return;
+      const t = val.trim();
+      if (t) rAnswers[num] = t; else delete rAnswers[num];
+      renderReadingPalette();
+      persistCurrentTrackProgress();
+    }
+    function toggleReadingFlag(num) {
+      if (rSubmitted) return;
+      rFlags[num] = !rFlags[num];
+      renderReadingQuestions();
+      renderReadingPalette();
+      persistCurrentTrackProgress();
+    }
+    function renderReadingPalette() {
+      const allQs = getReadingPaper().passages.flatMap(p => p.questions);
+      let ans = 0, fl = 0;
+      document.getElementById('reading-palette').innerHTML = allQs.map(q => {
+        const ua = rAnswers[q.num] || '';
+        const isFl = !!rFlags[q.num];
+        if (ua) ans++; if (isFl) fl++;
+        let cls = 'pal-btn';
+        if (rSubmitted) cls += !ua ? ' skipped' : (normalizeAnswer(ua) === normalizeAnswer(q.answer) ? ' correct' : ' wrong');
+        else if (isFl) cls += ' flagged';
+        else if (ua) cls += ' answered';
+        return `<button type="button" class="${cls}" onclick="jumpReadingQ(${q.num})">${q.num}</button>`;
+      }).join('');
+      document.getElementById('reading-palette-status').textContent = `${ans} / 40 Answered · ${fl} Flagged`;
+    }
+    function jumpReadingQ(num) {
+      const idx = getReadingPaper().passages.findIndex(p => p.questions.some(q => q.num === num));
+      if (idx !== -1 && idx !== rPassageIdx) switchReadingPassage(idx);
+      setTimeout(() => { const el = document.getElementById(`rq-card-${num}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+    }
+    function fmtTime(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+    function updateReadingTimerUI() {
+      const el = document.getElementById('reading-timer');
+      el.textContent = fmtTime(rTime);
+      if (rTime <= 300 && rTime > 0 && !rSubmitted) {
+        el.classList.add('danger');
+        document.getElementById('reading-warning').classList.add('visible');
+      } else {
+        el.classList.remove('danger');
+        document.getElementById('reading-warning').classList.remove('visible');
+      }
+    }
+    function toggleReadingTimer() {
+      if (rSubmitted) return;
+      if (rInterval) { stopReadingTimer(); }
+      else {
+        document.getElementById('reading-timer-btn').textContent = 'Pause';
+        rInterval = setInterval(() => {
+          rTime--; updateReadingTimerUI();
+          persistCurrentTrackProgress();
+          if (rTime <= 0) { stopReadingTimer(); submitReading(true); }
+        }, 1000);
+      }
+    }
+    function stopReadingTimer() {
+      if (rInterval) { clearInterval(rInterval); rInterval = null; }
+      const button = document.getElementById('reading-timer-btn');
+      if (button) button.textContent = rSubmitted ? 'Submitted' : 'Start Timer';
+    }
+    function submitReading(auto) {
+      if (rSubmitted) return;
+      stopReadingTimer(); rSubmitted = true;
+      const allQs = getReadingPaper().passages.flatMap(p => p.questions);
+      let correct = 0, wrong = 0, skipped = 0;
+      const missed = {};
+      allQs.forEach(q => {
+        const ua = rAnswers[q.num] || '';
+        if (!ua) { skipped++; missed[q.type] = (missed[q.type] || 0) + 1; }
+        else if (normalizeAnswer(ua) === normalizeAnswer(q.answer)) correct++;
+        else { wrong++; missed[q.type] = (missed[q.type] || 0) + 1; }
+      });
+      const band = getReadingBand(correct, activeTrack);
+      const td = appState[activeTrack];
+      let topWeak = 'None', mx = 0;
+      Object.entries(missed).forEach(([k, v]) => {
+        td.mistakeDNA[k] = (td.mistakeDNA[k] || 0) + v;
+        if (v > mx) { mx = v; topWeak = k; }
+      });
+      td.history.unshift({ date: new Date().toLocaleDateString(), module: 'Reading', detail: `${correct}/40`, band: band.toFixed(1), note: auto ? 'Auto-submitted · ' + topWeak : topWeak });
+      recordDailyStudy('Reading');
+      rResult = { correct, wrong, skipped, band, missed, auto };
+      rSubmitted = true;
+      document.getElementById('reading-timer-btn').textContent = 'Submitted';
+      saveAppState();
+
+      document.getElementById('reading-warning').classList.remove('visible');
+      document.getElementById('reading-timer').classList.remove('danger');
+      renderReadingResult(rResult);
+      document.getElementById('reading-report').classList.add('visible');
+      persistCurrentTrackProgress();
+      renderReadingQuestions(); renderReadingPalette(); renderDashboardStats(); renderHistory();
+    }
+
+    function renderReadingResult(result) {
+      const { correct, wrong, skipped, band, missed } = result;
+      document.getElementById('reading-report-summary').innerHTML = `
+        <div class="stat-card"><div class="stat-val">${band.toFixed(1)}</div><div class="stat-label">Band Score</div></div>
+        <div class="stat-card"><div class="stat-val">${correct}/40</div><div class="stat-label">Correct</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--red)">${wrong} / ${skipped}</div><div class="stat-label">Wrong / Skipped</div></div>
+      `;
+      document.getElementById('reading-dna-grid').innerHTML = Object.entries(missed).map(([t, c]) =>
+        `<div class="dna-card"><strong>${t}</strong>: <span style="color:var(--crimson);font-weight:700">${c} missed</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, c*12)}%"></div></div></div>`
+      ).join('') || `<div class="dna-card" style="color:var(--green);font-weight:700">Zero mistakes!</div>`;
+    }
+
+    /* LISTENING */
+    function initListening() {
+      const sel = document.getElementById('listening-paper-select');
+      const list = DATA_BANK[activeTrack].listening;
+      sel.innerHTML = list.map((l, i) => `<option value="${i}">${l.title}</option>`).join('');
+      sel.value = String(lPaperIdx);
+      const item = list[lPaperIdx] || list[0];
+      document.getElementById('listening-transcript').innerHTML = `<strong>Complete four-section transcript:</strong><p style="margin-top:6px;white-space:pre-line">${escapeHTML(item.transcript)}</p>`;
+      const savedAnswers = (((appState[activeTrack].progress || {}).listening || {}).answersByPaper || {})[lPaperIdx] || [];
+      document.getElementById('listening-questions').innerHTML = item.questions.map((q, index) => {
+        const section = Math.floor(index / 5) + 1;
+        const heading = index % 5 === 0 ? `<h3 class="q-group-header">Section ${section}</h3>` : '';
+        return `${heading}<div class="q-card"><div class="q-text"><span class="q-num">${q.num}</span>${escapeHTML(q.text)}</div><input type="text" class="text-answer" id="lq-${q.num}" value="${escapeHTML(savedAnswers[index] || '')}" placeholder="Type your answer" oninput="persistCurrentTrackProgress()" /></div>`;
+      }).join('');
+      document.getElementById('listening-report').classList.remove('visible');
+      document.getElementById('listening-status').textContent = 'Ready · 4 sections · 20 questions';
+    }
+    function changeListeningPaper(i) {
+      persistCurrentTrackProgress();
+      lPaperIdx = Math.min(Math.max(parseInt(i, 10) || 0, 0), DATA_BANK[activeTrack].listening.length - 1);
+      stopListeningAudio();
+      initListening();
+    }
+    function toggleTranscript() { document.getElementById('listening-transcript').classList.toggle('visible'); }
+    function playListeningAudio() {
+      stopListeningAudio();
+      const item = DATA_BANK[activeTrack].listening[lPaperIdx] || DATA_BANK[activeTrack].listening[0];
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        document.getElementById('listening-status').textContent = 'Speech playback is unavailable in this browser.';
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(item.transcript);
+      u.lang = document.getElementById('accent-select').value;
+      u.rate = 0.95;
+      u.onend = () => { document.getElementById('listening-status').textContent = 'Playback finished.'; };
+      u.onerror = event => {
+        document.getElementById('listening-status').textContent = `Audio playback failed: ${event.error || 'speech synthesis error'}.`;
+      };
+      document.getElementById('listening-status').textContent = `Playing (${u.lang})`;
+      window.speechSynthesis.speak(u);
+    }
+    function stopListeningAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const player = document.getElementById('local-audio-player');
+      if (player && !player.paused) { player.pause(); player.currentTime = 0; }
+      const status = document.getElementById('listening-status');
+      if (status) status.textContent = 'Playback stopped.';
+    }
+
+    function loadListeningAudio(file) {
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('audio/')) {
+        showAppNotice('Choose a supported audio file. The file input accepts audio formats only.');
+        document.getElementById('local-audio-file').value = '';
+        return;
+      }
+      stopListeningAudio();
+      if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+      localAudioUrl = URL.createObjectURL(file);
+      const player = document.getElementById('local-audio-player');
+      player.src = localAudioUrl;
+      player.hidden = false;
+      player.load();
+      document.getElementById('listening-status').textContent = `Local audio ready: ${file.name}`;
+    }
+
+    function clearListeningAudio() {
+      stopListeningAudio();
+      const player = document.getElementById('local-audio-player');
+      if (player) {
+        player.removeAttribute('src');
+        player.hidden = true;
+        player.load();
+      }
+      if (localAudioUrl) {
+        URL.revokeObjectURL(localAudioUrl);
+        localAudioUrl = null;
+      }
+      const input = document.getElementById('local-audio-file');
+      if (input) input.value = '';
+    }
+    function checkListening() {
+      const item = DATA_BANK[activeTrack].listening[lPaperIdx] || DATA_BANK[activeTrack].listening[0];
+      let c = 0;
+      const rows = item.questions.map(q => {
+        const val = (document.getElementById(`lq-${q.num}`).value || '').trim();
+        const ok = normalizeAnswer(val) === normalizeAnswer(q.answer);
+        if (ok) c++;
+        return `<div style="margin-bottom:6px"><strong style="color:${ok ? 'var(--green)' : 'var(--red)'}">Q${q.num}: ${ok ? 'CORRECT' : 'REVIEW'}</strong> (Yours: ${escapeHTML(val || '—')} · Key: ${escapeHTML(q.answer)}) — ${escapeHTML(q.exp)}</div>`;
+      }).join('');
+      const rawEquivalent = Math.round(c / item.questions.length * 40);
+      const estBand = getReadingBand(rawEquivalent, activeTrack).toFixed(1);
+      appState[activeTrack].history.unshift({ date: new Date().toLocaleDateString(), module: 'Listening', detail: `${c}/${item.questions.length}`, band: estBand, note: item.title.split(':')[0] });
+      appState[activeTrack].mistakeDNA['Listening detail'] =
+        (appState[activeTrack].mistakeDNA['Listening detail'] || 0) + item.questions.length - c;
+      recordDailyStudy('Listening');
+      persistCurrentTrackProgress(); renderDashboardStats(); renderHistory();
+      const rep = document.getElementById('listening-report');
+      rep.innerHTML = `<strong>Listening Score: ${c}/${item.questions.length} (Est. Band ${estBand})</strong><div style="margin-top:8px;font-size:0.84rem">${rows}</div>`;
+      rep.classList.add('visible');
+    }
+
+    /* WRITING */
+    function initWriting() {
+      const tasks = DATA_BANK[activeTrack].writing;
+      document.getElementById('writing-task-tabs').innerHTML = tasks.map((t, i) =>
+        `<button type="button" class="tab-btn ${i === wTaskIdx ? 'active' : ''}" onclick="switchWritingTask(${i})">${t.label}</button>`
+      ).join('');
+      const cur = tasks[wTaskIdx] || tasks[0];
+      const academicReport = activeTrack === 'academic' && wTaskIdx === 0;
+      const chart = academicReport ? `<div class="writing-chart-wrap">
+        <strong>Renewable electricity generated, 2015 and 2025 (% of total)</strong>
+        <svg class="writing-chart" viewBox="0 0 560 230" role="img" aria-label="Bar chart: renewable electricity accounted for 22 percent in 2015 and 48 percent in 2025. Solar grew fastest and coal declined.">
+          <line class="gridline" x1="72" y1="25" x2="520" y2="25"></line><text x="34" y="29" font-size="12">60%</text>
+          <line class="gridline" x1="72" y1="75" x2="520" y2="75"></line><text x="34" y="79" font-size="12">40%</text>
+          <line class="gridline" x1="72" y1="125" x2="520" y2="125"></line><text x="34" y="129" font-size="12">20%</text>
+          <line class="gridline" x1="72" y1="175" x2="520" y2="175"></line><text x="43" y="179" font-size="12">0%</text>
+          <rect class="bar" x="170" y="120" width="82" height="55" rx="5"></rect><text class="bar-value" x="211" y="110" text-anchor="middle" font-size="15">22%</text>
+          <rect class="bar" x="355" y="55" width="82" height="120" rx="5"></rect><text class="bar-value" x="396" y="45" text-anchor="middle" font-size="15">48%</text>
+          <text x="211" y="201" text-anchor="middle" font-size="13">2015</text><text x="396" y="201" text-anchor="middle" font-size="13">2025</text>
+        </svg>
+        <p class="muted-copy">Solar power grew fastest; coal generation declined.</p>
+      </div>` : '';
+      document.getElementById('writing-prompt-box').innerHTML = `<strong>${escapeHTML(cur.label)}:</strong> ${escapeHTML(cur.prompt)}${chart}`;
+      const guide = academicReport
+        ? '<strong>Academic Task 1 report structure:</strong> introduce the chart, give a clear overall summary, compare the key figures, and use accurate data. Do not invent causes or values that the chart does not show.'
+        : activeTrack === 'general' && wTaskIdx === 0
+          ? '<strong>General Training letter structure:</strong> use an appropriate greeting and tone; state the purpose in the opening; explain the situation and relevant details; make a clear request; close politely. Match formal, semi-formal, or informal language to the recipient.'
+          : `<strong>${activeTrack === 'academic' ? 'Academic' : 'General Training'} Task 2 essay structure:</strong> introduce your position, develop two focused body paragraphs with reasons and examples, use cohesive links naturally, and write a concise conclusion.`;
+      document.getElementById('writing-structure-guide').innerHTML = guide;
+      document.getElementById('writing-target-label').textContent = `Target: ${cur.target}+ words`;
+      document.getElementById('writing-model').innerHTML = `<strong>Band 9 Model Answer:</strong><p style="margin-top:6px;white-space:pre-line">${escapeHTML(cur.model)}</p>`;
+      document.getElementById('writing-model').classList.remove('visible');
+      document.getElementById('writing-report').classList.remove('visible');
+      document.getElementById('writing-input').value =
+        ((appState[activeTrack].progress || {}).writingDrafts || {})[wTaskIdx] || '';
+      updateWritingWordCount();
+    }
+    function switchWritingTask(i) {
+      persistCurrentTrackProgress();
+      wTaskIdx = Math.min(Math.max(Number(i) || 0, 0), DATA_BANK[activeTrack].writing.length - 1);
+      initWriting();
+    }
+    function toggleWritingModel() { document.getElementById('writing-model').classList.toggle('visible'); }
+    function updateWritingWordCount() {
+      const text = document.getElementById('writing-input').value.trim();
+      const wc = countWords(text);
+      document.getElementById('writing-word-count').textContent = `${wc} words`;
+      persistCurrentTrackProgress();
+    }
+    function countWords(text) {
+      const words = String(text || '').match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu);
+      return words ? words.length : 0;
+    }
+    function checkWriting() {
+      const cur = DATA_BANK[activeTrack].writing[wTaskIdx] || DATA_BANK[activeTrack].writing[0];
+      const text = document.getElementById('writing-input').value.trim();
+      if (!text) {
+        showAppNotice('Write a response before requesting an examiner evaluation.');
+        document.getElementById('writing-input').focus();
+        return;
+      }
+      const words = countWords(text);
+      const paragraphs = text.split(/\n+/).filter(part => part.trim());
+      const lower = text.toLocaleLowerCase();
+      const devices = ['however', 'therefore', 'moreover', 'furthermore', 'although', 'whereas', 'consequently', 'overall', 'in addition', 'for example', 'in conclusion'];
+      const foundLinkers = devices.filter(device => new RegExp(`\\b${device.replace(/\s+/g, '\\s+')}\\b`, 'i').test(text));
+      const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim());
+      const uniqueRatio = new Set((text.toLocaleLowerCase().match(/[\p{L}]+/gu) || [])).size / Math.max(1, words);
+      const complexMarkers = ['although', 'because', 'while', 'whereas', 'which', 'that', 'if', 'unless'];
+      const complexCount = complexMarkers.filter(marker => new RegExp(`\\b${marker}\\b`, 'i').test(text)).length;
+      const taskBand = words >= cur.target + 50 ? 7.5 : words >= cur.target ? 6.5 : words >= cur.target * 0.5 ? 5.0 : 4.0;
+      const coherenceBand = paragraphs.length >= 4 && foundLinkers.length >= 3 ? 7.5 : paragraphs.length >= 3 && foundLinkers.length >= 1 ? 6.5 : paragraphs.length >= 2 ? 5.5 : 4.5;
+      const lexicalBand = uniqueRatio >= 0.55 ? 7.5 : uniqueRatio >= 0.42 ? 6.5 : uniqueRatio >= 0.3 ? 5.5 : 4.5;
+      const grammarBand = sentences.length >= 5 && complexCount >= 3 ? 7.5 : sentences.length >= 3 && complexCount >= 1 ? 6.5 : sentences.length >= 2 ? 5.5 : 4.5;
+      const rawOverall = (taskBand + coherenceBand + lexicalBand + grammarBand) / 4;
+      const underLength = words < cur.target;
+      const penaltyCap = words < cur.target * 0.5 ? 4.0 : words < cur.target ? 5.5 : 9.0;
+      const band = Math.min(8.5, underLength ? Math.min(rawOverall, penaltyCap) : rawOverall).toFixed(1);
+      const penaltyNote = underLength
+        ? `<span style="color:var(--red);font-weight:700">Under-length penalty risk: ${words}/${cur.target} words; estimated band capped at ${penaltyCap.toFixed(1)}.</span>`
+        : `<span style="color:var(--green);font-weight:700">Minimum word count met (${words} words).</span>`;
+      const criteria = [
+        ['Task achievement / response', taskBand, words >= cur.target ? 'The minimum length is met; check that every prompt point is directly addressed.' : 'The response is below the required length, limiting development.'],
+        ['Coherence and cohesion', coherenceBand, `${paragraphs.length} paragraphs and ${foundLinkers.length} distinct cohesive devices detected.`],
+        ['Lexical resource', lexicalBand, `Approximate lexical variety: ${(uniqueRatio * 100).toFixed(0)}% different words.`],
+        ['Grammar range and accuracy', grammarBand, `${sentences.length} sentence units and ${complexCount} types of complex-clause markers detected; accuracy is not fully measurable by this offline check.`]
+      ];
+      const dna = appState[activeTrack].mistakeDNA;
+      if (underLength) dna['Writing: Under length'] = (dna['Writing: Under length'] || 0) + 1;
+      if (paragraphs.length < 3) dna['Writing: Structure'] = (dna['Writing: Structure'] || 0) + 1;
+      if (foundLinkers.length < 2) dna['Writing: Cohesion'] = (dna['Writing: Cohesion'] || 0) + 1;
+      if (grammarBand < 6) dna['Writing: Grammar range'] = (dna['Writing: Grammar range'] || 0) + 1;
+
+      appState[activeTrack].history.unshift({ date: new Date().toLocaleDateString(), module: `Writing ${cur.label}`, detail: `${words} words`, band, note: `${foundLinkers.length} cohesive devices` });
+      recordDailyStudy('Writing');
+      saveAppState(); renderDashboardStats(); renderHistory();
+
+      const rep = document.getElementById('writing-report');
+      rep.innerHTML = `<strong>Estimated Writing Band: ${band}</strong><div style="margin-top:8px;font-size:0.86rem">
+        <div>${penaltyNote}</div>
+        <p style="margin:8px 0"><strong>Offline examiner estimate:</strong> This transparent rubric checks visible structure and language signals; it is not an official IELTS score and cannot judge meaning as a human examiner can.</p>
+        ${criteria.map(([name, score, note]) => `<div style="margin:5px 0"><strong>${escapeHTML(name)} — ${score.toFixed(1)}:</strong> ${escapeHTML(note)}</div>`).join('')}
+        <div><strong>Paragraphs:</strong> ${paragraphs.length} · <strong>Cohesive devices:</strong> ${foundLinkers.length ? escapeHTML(foundLinkers.join(', ')) : 'None detected'}</div>
+      </div>`;
+      rep.classList.add('visible');
+    }
+
+    /* SPEAKING */
+    function initSpeaking() {
+      const parts = DATA_BANK[activeTrack].speaking.parts;
+      document.getElementById('speaking-prompt-box').innerHTML =
+        `<strong>${activeTrack === 'academic' ? 'Academic' : 'General Training'} Speaking Topics</strong>` +
+        parts.map(part => `<div class="speaking-part"><strong>${escapeHTML(part.title)}</strong><ul>${part.questions.map(question => `<li>${escapeHTML(question)}</li>`).join('')}</ul></div>`).join('');
+      document.getElementById('speaking-report').classList.remove('visible');
+    }
+    function startSpeakingTimer(sec, label) {
+      if (sInterval) clearInterval(sInterval);
+      sTime = sec;
+      const timer = document.getElementById('speaking-timer');
+      timer.textContent = `${label}: ${fmtTime(sTime)}`;
+      sInterval = setInterval(() => {
+        sTime--;
+        timer.textContent = `${label}: ${fmtTime(Math.max(0, sTime))}`;
+        if (sTime <= 0) stopSpeakingTimer();
+      }, 1000);
+    }
+    function stopSpeakingTimer() {
+      if (sInterval) { clearInterval(sInterval); sInterval = null; }
+      document.getElementById('speaking-timer').textContent = `Stopped · ${fmtTime(Math.max(0, sTime))}`;
+    }
+    function checkSpeaking() {
+      const text = document.getElementById('speaking-input').value.trim();
+      if (!text) {
+        showAppNotice('Add a spoken-response transcript before requesting an evaluation.');
+        document.getElementById('speaking-input').focus();
+        return;
+      }
+      const words = countWords(text);
+      const lower = text.toLocaleLowerCase();
+      const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim());
+      const connectors = ['because', 'although', 'however', 'therefore', 'for example', 'as a result', 'on the other hand'];
+      const usedConnectors = connectors.filter(word => new RegExp(`\\b${word.replace(/\s+/g, '\\s+')}\\b`, 'i').test(text));
+      const uniqueRatio = new Set((lower.match(/[\p{L}]+/gu) || [])).size / Math.max(1, words);
+      const clauses = ['because', 'although', 'when', 'while', 'if', 'which', 'who', 'that'];
+      const clauseCount = clauses.filter(word => new RegExp(`\\b${word}\\b`, 'i').test(text)).length;
+      const fluency = words >= 90 && usedConnectors.length >= 2 ? 7.5 : words >= 45 && usedConnectors.length >= 1 ? 6.5 : words >= 20 ? 5.5 : 4.5;
+      const lexical = uniqueRatio >= 0.58 ? 7.5 : uniqueRatio >= 0.45 ? 6.5 : uniqueRatio >= 0.32 ? 5.5 : 4.5;
+      const grammar = sentences.length >= 5 && clauseCount >= 3 ? 7.5 : sentences.length >= 3 && clauseCount >= 1 ? 6.5 : sentences.length >= 2 ? 5.5 : 4.5;
+      const pronunciation = Number(document.getElementById('pronunciation-rating').value);
+      const band = ((fluency + lexical + grammar + pronunciation) / 4).toFixed(1);
+      const dna = appState[activeTrack].mistakeDNA;
+      if (words < 45) dna['Speaking: Development'] = (dna['Speaking: Development'] || 0) + 1;
+      if (usedConnectors.length === 0) dna['Speaking: Coherence'] = (dna['Speaking: Coherence'] || 0) + 1;
+      if (grammar < 6) dna['Speaking: Grammar range'] = (dna['Speaking: Grammar range'] || 0) + 1;
+      appState[activeTrack].history.unshift({ date: new Date().toLocaleDateString(), module: 'Speaking', detail: `${words} words`, band, note: 'Four-criterion speaking estimate' });
+      recordDailyStudy('Speaking');
+      saveAppState(); renderDashboardStats(); renderHistory();
+      const rep = document.getElementById('speaking-report');
+      rep.innerHTML = `<strong>Estimated Speaking Band: ${band}</strong><p style="margin:6px 0;font-size:0.82rem">Offline transcript estimate; pronunciation is self-rated and cannot be measured from typed text.</p>
+        <div style="margin-top:8px;font-size:0.86rem">
+          <div><strong>Fluency and coherence — ${fluency.toFixed(1)}:</strong> ${words} words across ${sentences.length} sentence units; ${usedConnectors.length} discourse linkers detected.</div>
+          <div><strong>Lexical resource — ${lexical.toFixed(1)}:</strong> Approximate lexical variety ${(uniqueRatio * 100).toFixed(0)}%; add precise topic vocabulary and avoid repetition.</div>
+          <div><strong>Grammatical range and accuracy — ${grammar.toFixed(1)}:</strong> ${clauseCount} complex-clause markers detected; review verb forms and agreement aloud.</div>
+          <div><strong>Pronunciation — ${pronunciation.toFixed(1)} (self-rated):</strong> Consider clarity of word endings, stress on key information, and connected speech when replaying your practice.</div>
+        </div>`;
+      rep.classList.add('visible');
+    }
+
+    /* LOCKED EXAM MODAL + ANXIETY SIMULATOR */
+    function openRealExamModal() {
+      document.getElementById('real-exam-modal').classList.add('visible');
+      document.getElementById('locked-modal-timer').textContent = fmtTime(lockedTime);
+    }
+    function closeRealExamModal() {
+      if (lockedInterval) {
+        showAppNotice('Locked Exam Mode is running. Use Submit & Exit to end the timed session.');
+        return;
+      }
+      document.getElementById('real-exam-modal').classList.remove('visible');
+    }
+    function toggleExamAnxietyMode() {
+      anxietyMode = !anxietyMode;
+      document.getElementById('anxiety-toggle-btn').textContent = `Anxiety Simulator: ${anxietyMode ? 'ON' : 'OFF'}`;
+      document.getElementById('locked-modal-timer').classList.toggle('danger', anxietyMode && lockedTime <= 300);
+      document.getElementById('locked-modal-timer').classList.toggle('anxiety-pulse', anxietyMode && !!lockedInterval);
+      if (anxietyMode) {
+        const AudioContextType = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextType) {
+          showAppNotice('Visual anxiety cues are enabled; this browser does not support audio cues.');
+          return;
+        }
+        try {
+          audioCtx = audioCtx || new AudioContextType();
+          audioCtx.resume().catch(error => showAppNotice(`Audio cue could not start: ${error.message}`));
+          playAnxietyCue();
+        } catch (error) {
+          showAppNotice(`Audio cue could not start: ${error.message}`);
+        }
+      }
+    }
+    function playAnxietyCue() {
+      if (!anxietyMode || !audioCtx || audioCtx.state !== 'running') return;
+      const oscillator = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 520;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
+      oscillator.connect(gain);
+      gain.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.23);
+    }
+    function startLockedExam() {
+      if (lockedInterval) clearInterval(lockedInterval);
+      stopReadingTimer();
+      stopSpeakingTimer();
+      stopListeningAudio();
+      resetReading();
+      lockedTime = 3600;
+      rTime = lockedTime;
+      document.getElementById('real-exam-modal').classList.add('visible');
+      document.getElementById('locked-modal-timer').textContent = fmtTime(lockedTime);
+      document.getElementById('close-exam-btn').disabled = true;
+      document.getElementById('locked-modal-timer').classList.toggle('anxiety-pulse', anxietyMode);
+      document.getElementById('locked-warning').style.display = 'none';
+      lockedInterval = setInterval(() => {
+        lockedTime--;
+        rTime = Math.max(0, lockedTime);
+        document.getElementById('locked-modal-timer').textContent = fmtTime(Math.max(0, lockedTime));
+        updateReadingTimerUI();
+        if ([300, 240, 180, 120, 60, 30, 10, 5].indexOf(lockedTime) !== -1) playAnxietyCue();
+        if (lockedTime <= 300) {
+          document.getElementById('locked-warning').style.display = 'block';
+          document.getElementById('locked-modal-timer').classList.toggle('danger', anxietyMode);
+        }
+        persistCurrentTrackProgress();
+        if (lockedTime <= 0) { finishLockedExam(); }
+      }, 1000);
+    }
+    function finishLockedExam() {
+      const autoSubmitted = lockedTime <= 0;
+      if (lockedInterval) { clearInterval(lockedInterval); lockedInterval = null; }
+      document.getElementById('close-exam-btn').disabled = false;
+      document.getElementById('real-exam-modal').classList.remove('visible');
+      document.getElementById('locked-modal-timer').classList.remove('danger');
+      document.getElementById('locked-modal-timer').classList.remove('anxiety-pulse');
+      document.getElementById('locked-warning').style.display = 'none';
+      anxietyMode = false;
+      document.getElementById('anxiety-toggle-btn').textContent = 'Anxiety Simulator: OFF';
+      submitReading(autoSubmitted);
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.altKey && !event.ctrlKey && !event.metaKey &&
+          (event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !lockedInterval) {
+        event.preventDefault();
+        const total = getReadingPaper().passages.length;
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        switchReadingPassage((rPassageIdx + direction + total) % total);
+        return;
+      }
+      if (event.key === 'Escape' && document.getElementById('real-exam-modal').classList.contains('visible')) {
+        event.preventDefault();
+        if (lockedInterval) showAppNotice('Locked Exam Mode cannot be dismissed before submission.');
+        else closeRealExamModal();
+      }
+    });
+
+    /* DASHBOARD & HISTORY */
+    function renderDashboardStats() {
+      const td = appState[activeTrack];
+      document.getElementById('stat-tests-done').textContent = td.history.length;
+      document.getElementById('stat-best-band').textContent = td.history.length ? Math.max(...td.history.map(h => parseFloat(h.band))).toFixed(1) : '—';
+      const dna = Object.entries(td.mistakeDNA).sort((a, b) => b[1] - a[1]);
+      document.getElementById('stat-top-weakness').textContent = dna.length ? dna[0][0].split(' ')[0] : '—';
+      renderBandTrendChart();
+      renderDailyGoal();
+    }
+
+    function renderBandTrendChart() {
+      const history = appState[activeTrack].history.slice(0, 8).reverse();
+      const chart = document.getElementById('band-trend-chart');
+      const trackName = activeTrack === 'academic' ? 'Academic' : 'General Training';
+      document.getElementById('trend-track-label').textContent = trackName;
+      document.getElementById('trend-empty').hidden = history.length > 0;
+      chart.setAttribute('aria-label', `${trackName} band score trend, most recent ${history.length} results`);
+      if (!history.length) {
+        chart.innerHTML = '';
+        return;
+      }
+      const left = 42, right = 620, top = 18, bottom = 178;
+      const yFor = band => bottom - (Math.max(0, Math.min(9, band)) / 9) * (bottom - top);
+      const xFor = index => history.length === 1 ? (left + right) / 2 : left + index * (right - left) / (history.length - 1);
+      const grid = [0, 3, 6, 9].map(value => {
+        const y = yFor(value);
+        return `<line class="trend-gridline" x1="${left}" y1="${y}" x2="${right}" y2="${y}"></line><text class="trend-axis-label" x="8" y="${y + 4}">${value}</text>`;
+      }).join('');
+      const points = history.map((entry, index) => {
+        const band = Number(entry.band) || 0;
+        const x = xFor(index), y = yFor(band);
+        const label = `${entry.module}: band ${band.toFixed(1)} (${entry.date})`;
+        return `<g><title>${escapeHTML(label)}</title><circle class="trend-point" cx="${x}" cy="${y}" r="5"></circle><text class="trend-point-label" x="${x}" y="${y - 10}" text-anchor="middle">${band.toFixed(1)}</text><text class="trend-axis-label" x="${x}" y="202" text-anchor="middle">${escapeHTML(String(entry.module).slice(0, 9))}</text></g>`;
+      }).join('');
+      const path = history.map((entry, index) => `${index ? 'L' : 'M'} ${xFor(index)} ${yFor(Number(entry.band) || 0)}`).join(' ');
+      chart.innerHTML = `${grid}<path class="trend-line" d="${path}"></path>${points}`;
+    }
+
+    function renderDailyGoal() {
+      const goal = appState[activeTrack].dailyGoal || { date: '', done: {} };
+      const done = goal.date === localDateKey() && goal.done ? goal.done : {};
+      const count = Object.keys(done).length;
+      const circumference = 2 * Math.PI * 58;
+      document.getElementById('daily-goal-count').textContent = `${Math.min(count, 3)}/3`;
+      document.getElementById('daily-goal-ring').style.strokeDashoffset =
+        String(circumference * (1 - Math.min(count, 3) / 3));
+      document.getElementById('daily-goal-status').textContent = count >= 3
+        ? 'Daily study goal complete.'
+        : `${count} of 3 different skill practices completed today.`;
+    }
+
+    function renderCertificate() {
+      const trackName = activeTrack === 'academic' ? 'IELTS Academic' : 'IELTS General Training';
+      const recent = appState[activeTrack].history.slice(0, 8);
+      document.getElementById('certificate-print').innerHTML = `
+        <div style="text-align:center;border-bottom:3px solid #1B234A;padding-bottom:18px">
+          <div style="font-size:13px;font-weight:bold;letter-spacing:2px;color:#C92A2A">KITOB EDUCATION CENTER</div>
+          <h1>EngKitob IELTS Practice Score Report</h1>
+          <div>Practice record — not an official IELTS Test Report Form</div>
+        </div>
+        <h2>Candidate and track</h2>
+        <p><strong>Candidate:</strong> ${escapeHTML(document.getElementById('candidate-name').textContent)}</p>
+        <p><strong>Track:</strong> ${trackName}</p>
+        <p><strong>Issued:</strong> ${escapeHTML(new Date().toLocaleDateString())}</p>
+        <h2>Recent practice results</h2>
+        <table><thead><tr><th>Date</th><th>Module</th><th>Result</th><th>Estimated band</th><th>Notes</th></tr></thead>
+          <tbody>${recent.length ? recent.map(item => `<tr><td>${escapeHTML(item.date)}</td><td>${escapeHTML(item.module)}</td><td>${escapeHTML(item.detail)}</td><td>${escapeHTML(item.band)}</td><td>${escapeHTML(item.note)}</td></tr>`).join('') : '<tr><td colspan="5">No completed practice results are recorded for this track.</td></tr>'}</tbody>
+        </table>
+        <p style="margin-top:24px">EngKitob · KITOB Education Center</p>`;
+    }
+
+    function printScoreReport() {
+      renderCertificate();
+      window.print();
+    }
+
+    function renderHistory() {
+      const hist = appState[activeTrack].history;
+      document.getElementById('history-title').textContent = activeTrack === 'academic' ? 'Academic Track — Saved Score History' : 'General Training Track — Saved Score History';
+      document.getElementById('history-tbody').innerHTML = hist.length
+        ? hist.map(h => `<tr><td>${escapeHTML(h.date)}</td><td><strong>${escapeHTML(h.module)}</strong></td><td>${escapeHTML(h.detail)}</td><td><strong style="color:var(--track-primary-dark)">Band ${escapeHTML(h.band)}</strong></td><td>${escapeHTML(h.note)}</td></tr>`).join('')
+        : `<tr><td colspan="5" style="color:var(--muted)">No completed tests yet for this track.</td></tr>`;
+      renderCertificate();
+    }
+    function clearTrackHistory() {
+      appState[activeTrack].history = [];
+      appState[activeTrack].mistakeDNA = {};
+      saveAppState(); renderDashboardStats(); renderHistory();
+    }
+
+    /* Boot */
+    loadDisplayPreferences();
+    initReadingSplitter();
+    restoreTrackProgress();
+    renderReadingState();
+    initListening();
+    initWriting();
+    document.getElementById('writing-input').value =
+      (appState[activeTrack].progress.writingDrafts || {})[wTaskIdx] || '';
+    document.getElementById('speaking-input').value = appState[activeTrack].progress.speaking || '';
+    document.getElementById('pronunciation-rating').value = appState[activeTrack].progress.pronunciation || '6';
+    initSpeaking();
+    updateWritingWordCount();
+    renderReadingConversionTable();
+    renderDashboardStats();
+    renderHistory();
+  </script>
+</body>
+</html>
